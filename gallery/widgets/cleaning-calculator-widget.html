@@ -786,6 +786,7 @@
             if (leadParams.get('webhookUrl')) LEAD_CONFIG.webhookUrl = leadParams.get('webhookUrl');
             if (leadParams.get('webhookSecret')) LEAD_CONFIG.webhookSecret = leadParams.get('webhookSecret');
             if (leadParams.get('source')) LEAD_CONFIG.source = leadParams.get('source');
+            const isDemoPreview = leadParams.get('preview') === '1';
             const pageUrl = leadParams.get('pageUrl') || document.referrer || window.location.href.split('?')[0];
 
             // Элементы
@@ -911,6 +912,14 @@
 
                     if (consentInput && !consentInput.checked) {
                         alert('Нужно согласие на обработку персональных данных.');
+                        return;
+                    }
+
+                    if (isDemoPreview) {
+                        const successNote = document.querySelector('#cw-success-block p');
+                        if (successNote) successNote.textContent = 'Демо-режим: заявка не отправлена. При установке на сайт она приходит в Telegram.';
+                        if(formBlock) formBlock.classList.add('hidden');
+                        if(successBlock) successBlock.classList.add('visible');
                         return;
                     }
 
