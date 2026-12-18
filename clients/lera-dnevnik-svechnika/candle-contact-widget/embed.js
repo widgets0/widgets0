@@ -55,7 +55,7 @@
     window.LERA_CANDLE_CONTACT_CONFIG = {
       webhookUrl: currentScript && currentScript.dataset.webhookUrl
         ? currentScript.dataset.webhookUrl
-        : 'https://155-212-191-195.sslip.io/widgets0-webhook/',
+        : 'https://widgets0-production.up.railway.app/',
       webhookSecret: currentScript && currentScript.dataset.webhookSecret
         ? currentScript.dataset.webhookSecret
         : '',
@@ -70,7 +70,7 @@
     window.LERA_CANDLE_CONTACT_ANALYTICS_CONFIG = {
       endpoint: currentScript && currentScript.dataset.analyticsEndpoint
         ? currentScript.dataset.analyticsEndpoint
-        : 'https://155-212-191-195.sslip.io/widgets0-webhook/analytics/events',
+        : 'https://widgets0-production.up.railway.app/analytics/events',
       clientId: currentScript && currentScript.dataset.clientId
         ? currentScript.dataset.clientId
         : 'tnt',

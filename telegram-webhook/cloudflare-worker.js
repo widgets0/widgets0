@@ -18,6 +18,26 @@ function corsHeaders(env) {
   };
 }
 
+// Public widget forms must identify themselves; arbitrary API payloads are not leads.
+function isValidLead(lead) {
+  if (!lead || typeof lead !== "object" || Array.isArray(lead)) return false;
+  if (typeof lead.widget !== "string" || !lead.widget.trim() || lead.widget.length > 200) return false;
+  if (typeof lead.page !== "string" || lead.page.length > 2048) return false;
+  try {
+    if (!["http:", "https:"].includes(new URL(lead.page).protocol)) return false;
+  } catch (_) { return false; }
+  const entries = Object.entries(lead);
+  if (entries.length > 50) return false;
+  return entries.every(([key, value]) => {
+    if (["__proto__", "constructor", "prototype", "model", "messages", "max_tokens"].includes(key)) return false;
+    if (key.length > 200) return false;
+    const scalar = item => item === null || typeof item === "boolean" ||
+      (typeof item === "number" && Number.isFinite(item)) ||
+      (typeof item === "string" && item.length <= 4000);
+    return Array.isArray(value) ? value.length <= 50 && value.every(scalar) : scalar(value);
+  });
+}
+
 function escapeHtml(value) {
   return String(value || "")
     .replace(/&/g, "&amp;")
@@ -245,7 +265,7 @@ export default {
     }
 
     if (request.method === "GET" && url.pathname === "/setup") {
-      if (env.SETUP_SECRET && url.searchParams.get("secret") !== env.SETUP_SECRET) {
+      if (!env.SETUP_SECRET || url.searchParams.get("secret") !== env.SETUP_SECRET) {
         return new Response(JSON.stringify({ ok: false, error: "Forbidden" }), {
           status: 403,
           headers: { ...headers, "Content-Type": "application/json" }
@@ -291,6 +311,13 @@ export default {
       lead = await request.json();
     } catch (error) {
       return new Response(JSON.stringify({ ok: false, error: "Invalid JSON" }), {
+        status: 400,
+        headers: { ...headers, "Content-Type": "application/json" }
+      });
+    }
+
+    if (!isValidLead(lead)) {
+      return new Response(JSON.stringify({ ok: false, error: "Invalid lead" }), {
         status: 400,
         headers: { ...headers, "Content-Type": "application/json" }
       });

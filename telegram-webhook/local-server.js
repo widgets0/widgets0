@@ -424,6 +424,26 @@ function readBody(req) {
   });
 }
 
+// Public widget forms must identify themselves; arbitrary API payloads are not leads.
+function isValidLead(lead) {
+  if (!lead || typeof lead !== "object" || Array.isArray(lead)) return false;
+  if (typeof lead.widget !== "string" || !lead.widget.trim() || lead.widget.length > 200) return false;
+  if (typeof lead.page !== "string" || lead.page.length > 2048) return false;
+  try {
+    if (!["http:", "https:"].includes(new URL(lead.page).protocol)) return false;
+  } catch (_) { return false; }
+  const entries = Object.entries(lead);
+  if (entries.length > 50) return false;
+  return entries.every(([key, value]) => {
+    if (["__proto__", "constructor", "prototype", "model", "messages", "max_tokens"].includes(key)) return false;
+    if (key.length > 200) return false;
+    const scalar = item => item === null || typeof item === "boolean" ||
+      (typeof item === "number" && Number.isFinite(item)) ||
+      (typeof item === "string" && item.length <= 4000);
+    return Array.isArray(value) ? value.length <= 50 && value.every(scalar) : scalar(value);
+  });
+}
+
 function escapeHtml(value) {
   return String(value || "")
     .replace(/&/g, "&amp;")
@@ -776,7 +796,15 @@ const server = http.createServer(async (req, res) => {
 
   try {
     const body = await readBody(req);
-    const lead = JSON.parse(body || "{}");
+    let lead;
+    try { lead = JSON.parse(body); } catch (_) {
+      sendJson(res, 400, { ok: false, error: "Invalid JSON" });
+      return;
+    }
+    if (!isValidLead(lead)) {
+      sendJson(res, 400, { ok: false, error: "Invalid lead" });
+      return;
+    }
     await sendToTelegram(lead, req);
     console.log("Lead sent:", {
       widget: lead.widget || "",

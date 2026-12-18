@@ -37,14 +37,14 @@ client site origin, for example `https://example.com`.
 5. Set Root Directory:
 
 ```text
-embeddable-tilda/telegram-webhook
+telegram-webhook
 ```
 
 6. Add Variables:
 
 ```text
 TELEGRAM_BOT_TOKEN=...
-TELEGRAM_CHAT_ID=803748492
+TELEGRAM_CHAT_ID=...
 ALLOWED_ORIGIN=
 WEBHOOK_SECRET=your-private-string
 HOST=0.0.0.0
@@ -81,7 +81,7 @@ Expected response:
 5. Set Root Directory:
 
 ```text
-embeddable-tilda/telegram-webhook
+telegram-webhook
 ```
 
 6. Runtime:
@@ -106,7 +106,7 @@ npm start
 
 ```text
 TELEGRAM_BOT_TOKEN=...
-TELEGRAM_CHAT_ID=803748492
+TELEGRAM_CHAT_ID=...
 ALLOWED_ORIGIN=
 WEBHOOK_SECRET=your-private-string
 HOST=0.0.0.0
