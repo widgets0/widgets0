@@ -1,0 +1,26 @@
+User-agent: *
+Allow: /
+Disallow: /landing/
+Disallow: /landing-v10/
+Disallow: /landing-v20/legacy/
+Disallow: /landing-v20/studio.html
+Disallow: /landing-v20/experience.html
+Disallow: /landing-v20/proof.html
+Disallow: /landing-v20/cafe.html
+Disallow: /landing-v20/demo.html
+Disallow: /design-preview/
+Disallow: /admin/
+Disallow: /telegram-webhook/
+Disallow: /widgets0/landing/
+Disallow: /widgets0/landing-v10/
+Disallow: /widgets0/landing-v20/legacy/
+Disallow: /widgets0/landing-v20/studio.html
+Disallow: /widgets0/landing-v20/experience.html
+Disallow: /widgets0/landing-v20/proof.html
+Disallow: /widgets0/landing-v20/cafe.html
+Disallow: /widgets0/landing-v20/demo.html
+Disallow: /widgets0/design-preview/
+Disallow: /widgets0/admin/
+Disallow: /widgets0/telegram-webhook/
+Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&yclid&gclid&ysclid&fbclid /
+Sitemap: https://widgets0.github.io/widgets0/sitemap.xml

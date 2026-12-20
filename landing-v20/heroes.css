@@ -4,8 +4,8 @@
 .first12 .primary{padding:13px 20px;font-size:16px;border-radius:10px}
 .fan,.surface,.stream,.deck12{position:relative;container-type:inline-size;margin:48px auto 0}
 .fan{max-width:950px;aspect-ratio:3.1}
-.fan button{position:absolute;width:33%;height:94%;top:3%;left:33.5%;display:flex;flex-direction:column;border-radius:2cqw;box-shadow:0 12px 40px #0005;font-size:2cqw;overflow:hidden;transition:scale .3s}
-.fan button:hover{scale:1.045;z-index:4}
+.fan>div{position:absolute;width:33%;height:94%;top:3%;left:33.5%;display:flex;flex-direction:column;border-radius:2cqw;box-shadow:0 12px 40px #0005;font-size:2cqw;overflow:hidden;transition:scale .3s}
+.fan>div:hover{scale:1.045;z-index:4}
 .fan .calcCard{transform:translate(-94%,4%) rotate(-7deg);color:#29263c;background:linear-gradient(150deg,#fff,#dfddff);padding:4cqw 3.4cqw;justify-content:center;align-items:stretch;text-align:left;gap:2.2cqw}
 .calcCard b{font-size:2.9cqw;letter-spacing:-.05em}
 .calcCard span{display:flex;justify-content:space-between}
@@ -108,7 +108,7 @@
 }
 @media(max-width:600px){
 .fan{aspect-ratio:1.75;margin-block:38px 10px}
-.fan button{width:53%;left:23.5%;border-radius:4cqw}
+.fan>div{width:53%;left:23.5%;border-radius:4cqw}
 .fan .calcCard{transform:translate(-45%,5%) rotate(-7deg);align-items:start;padding-left:3cqw;font-size:3.2cqw;gap:4cqw}
 .calcCard i{width:70%}.calcCard b{font-size:4cqw}.calcCard div{font-size:5.6cqw}
 .fan .lookCard{transform:translate(45%,5%) rotate(7deg);align-items:end;padding:4cqw}

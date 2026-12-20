@@ -25,7 +25,7 @@ function initLibrary(){
  add(20,'Видеовиджет',5,'24',[1,2,4,5,9],'видео видеовиджет ролик презентация история отзыв продукт','experience.html?video');
  items.find(x=>x.id===10).keys+=' остались вопросы гифка';
  for(const id of [8,12])items.find(x=>x.id===id).path='../landing-v20/proof.html?id='+id;
- const order=[0,2,3,18,14,16,4,17,10,15,1,11,5,6,7,12,8,9,19,20];
+ const order=[0,2,3,18,14,16,4,19,20,17,10,15,1,11,5,6,7,12,8,9];
  items.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
 }
 function art18(id){
