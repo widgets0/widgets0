@@ -1,0 +1,81 @@
+@font-face{font-family:Inter;src:url(../ui/inter-cyrillic-wght-normal.woff2)}
+*{box-sizing:border-box}
+body{margin:0;display:grid;place-items:center;min-height:100dvh;background:var(--back);padding:16px;font:15px/1.4 Inter,Arial,sans-serif;letter-spacing:-.02em;color:#20202b;--ink:#25242b;--back:#e6e5f1}
+main{width:min(100%,458px);min-width:0;background:white;box-shadow:0 12px 55px #1a20491a;border-radius:22px;padding:24px}
+button,input,select{font:inherit;color:inherit;width:100%;min-width:0;border:1px solid #e4e3eb;background:white;border-radius:10px;padding:10px 12px}
+button{cursor:pointer;font-weight:600;letter-spacing:-.02em}
+button:is(:hover,:focus-visible){outline:2px solid var(--ink);outline-offset:1px}
+button[aria-pressed=true],.primary{background:var(--ink);border-color:var(--ink);color:white}
+.primary{padding:13px;margin-top:12px}
+label,small{font-size:13px;display:block;margin-top:10px;font-weight:550}
+small{font-size:12px;color:#686774;font-weight:400;text-align:center}
+input,select{margin-top:5px;font-size:15px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(23px,5vw,30px);line-height:1.13;letter-spacing:-.05em}
+h2{font-size:20px;letter-spacing:-.035em}
+.row{display:flex;align-items:center;gap:7px;margin:9px 0}
+.row>*{flex:1}
+.panel{padding:15px;border-radius:13px;background:var(--back);margin:14px 0;white-space:pre-line}
+.promo{--back:#eedbdc}
+.promo main{width:min(100%,745px);padding:0;overflow:hidden;background:#faeded}
+.offer{display:grid;grid-template-columns:46% 54%;align-items:center}
+.offer img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 25%}
+.offer form{padding:clamp(18px,4vw,36px);text-align:center}
+.offer h1{font-size:clamp(28px,4.2vw,37px)}
+.offer h1 strong{display:block;color:#b11f33;font-size:clamp(56px,12vw,94px);letter-spacing:-.075em;line-height:1.12}
+.offer label{text-align:left}
+.offer p{font-size:18px;font-weight:550}
+.offer form>div{margin:14px auto;font-size:14px}
+.promo main:not(:has(.offer)){padding:26px;width:min(100%,440px)}
+.booking{--back:#ded7fb;--ink:#5643a5}
+.profile{display:flex;gap:12px;align-items:center;margin:15px 0}
+.profile img{width:62px;height:62px;border-radius:100%;object-fit:cover;object-position:50% 20%}
+.profile span{display:block;font-size:14px;color:#626074}
+#days button{padding:9px 2px;background:#f4f3f9;border:none;text-transform:capitalize;font-size:13px}
+#days button[aria-pressed=true]{background:var(--ink)}
+#days b{display:block;font-size:20px}
+#slots button,#kind button{padding:10px 0;font-size:14px}
+.tour{--back:#d8f3f5;--ink:#0c6069;background:linear-gradient(145deg,#def7f9,#81cbdc);overflow-x:hidden}
+.tour main{padding:17px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
+.top b{color:var(--ink);font-size:14px}
+#photo{position:relative;touch-action:pan-y;cursor:grab;height:clamp(158px,38dvh,350px);user-select:none;isolation:isolate;border-radius:16px;overflow:hidden;background:#25514d}
+#photo img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+#photo div{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#071f25ef);padding:40px 15px 14px;color:white;font-size:16px}
+#photo h2{font-size:25px}
+#photo span{color:#ffe28c;letter-spacing:.06em}
+#photo button{position:absolute;top:10px;right:10px;width:auto;padding:7px 11px;background:#10252ac9;border:none;color:white;font-size:13px}
+#photo button:focus-visible{outline-color:white}
+.info{padding:10px 1px 3px}
+.info b{display:block;margin-bottom:4px;color:var(--ink)}
+#like{background:var(--ink);color:white}
+.link{border:0;background:none;color:var(--ink);font-size:13px;padding:5px}
+.hotel{display:flex;align-items:center;gap:10px;font-size:14px;margin-top:10px}
+.hotel img{width:72px;height:60px;border-radius:9px;object-fit:cover}
+.hotel button{margin-left:auto;width:auto}
+.compact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}
+.compact button,.compact label:last-of-type{grid-column:1/-1}
+@media(max-width:590px){
+ body{padding:8px;font-size:14px}
+ main,.tour main{padding:14px}
+ .offer{grid-template-columns:1fr}
+ .offer img{height:clamp(110px,29dvh,242px);object-position:50% 6%}
+ .offer form{padding:16px}
+ .offer h1{font-size:23px}
+ .offer form>div{margin:9px auto}
+ .offer p{font-size:16px}
+ .row{gap:5px}
+ .row button,#kind button{font-size:13px;padding:10px 2px}
+ input,select{padding:9px 5px;font-size:14px}
+ .compact label{font-size:12px}
+ .info{font-size:13px}
+ .top h1{font-size:20px}
+ #photo h2{font-size:22px}
+}
+@media(max-height:590px){
+ .offer img{height:115px}
+ .offer form{padding:10px 16px}
+ .offer h1 strong{font-size:48px}
+ .info{font-size:13px}
+ .profile{margin:7px 0}
+}

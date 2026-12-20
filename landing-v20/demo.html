@@ -1,0 +1,48 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Olly · Демо виджета</title>
+<link rel="stylesheet" href="industry.css">
+<style>
+@font-face{font-family:Inter;src:url(../ui/inter-cyrillic-wght-normal.woff2)}
+*{box-sizing:border-box}
+body{margin:0;color:#242431;font:15px/1.45 Inter,Arial,sans-serif;background:linear-gradient(140deg,var(--light),#f6f7fb);display:grid;min-height:100dvh;padding:20px;align-content:center}
+main{width:min(100%,488px);min-width:0;margin:auto;background:#fff;border-radius:22px;padding:26px;box-shadow:0 12px 45px #13142013}
+h1,h2,p{margin:0 0 15px}h1{font-size:27px;line-height:1.13;letter-spacing:-.04em}h2{font-size:20px}
+label,small{display:block;font-size:13px;font-weight:550;margin:12px 0 6px}
+small{color:#676779;font-weight:400;text-align:center}
+button,input,select{font:inherit;border:1px solid #dddded;background:white;color:inherit;padding:10px 12px;border-radius:10px;max-width:100%;min-width:0}
+input,select{display:block;width:100%;margin-top:5px;accent-color:#45338d}
+input[type=range]{padding:6px 0}
+button{cursor:pointer;font-weight:550}
+button:disabled{opacity:.5;cursor:default}
+button:not(:disabled):hover{box-shadow:0 0 0 2px #807cab}
+button[aria-pressed=true]{background:var(--light);border-color:#513e83}
+.next{width:100%;background:#22222b;color:white;border:0;margin-top:16px;padding:14px}
+.row{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}
+.row>*{flex:1}
+.panel{padding:15px;background:var(--light);border-radius:14px;margin-top:16px}
+.photo{height:170px;width:100%;border-radius:13px;object-fit:cover;object-position:center 38%;margin-bottom:14px}
+.wheel{position:relative;width:fit-content;margin:18px auto}
+.wheel:after{content:"";position:absolute;left:50%;top:-10px;transform:translateX(-50%);border:12px solid transparent;border-top:23px solid #232331}
+.dial17{font-size:29px;transition:transform 1.65s cubic-bezier(.15,.55,.25,1)}
+.flat{text-align:left;display:flex;gap:12px;align-items:center;width:100%;margin:8px 0}
+.flat svg{flex:none;width:24%}
+#tour{position:relative;touch-action:pan-y;user-select:none;cursor:grab;color:white;margin-top:12px}
+#tour img{display:block;width:100%;height:clamp(170px,38vh,300px);border-radius:16px;object-fit:cover;pointer-events:none}
+#tour div{position:absolute;bottom:0;left:0;right:0;padding:52px 15px 15px;background:linear-gradient(transparent,#090c17d9);border-radius:16px}
+#tour b{font-size:21px;display:block}
+#coins{background:var(--light);border-radius:12px;padding:20px 10px 6px;display:flex;align-items:flex-start;justify-content:space-around;min-height:130px}
+#coins button{border:0;background:transparent;padding:5px;width:29%;animation:bob17 1s ease-in-out infinite alternate}
+#coins img{width:100%}#coins button:nth-child(2){animation-delay:-.65s}
+#coins button:disabled{visibility:hidden}
+@keyframes bob17{to{transform:translateY(17px)}}
+@media(max-width:440px){body{padding:8px;font-size:14px}main{padding:15px}h1{font-size:23px}.dial17{font-size:25px}button{padding:10px 7px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#days button{font-size:13px;padding:10px 4px;line-height:1.55}
+@media(max-width:460px){#days button{font-size:12px;padding:8px 2px}#kind button{font-size:13px}#days{gap:4px}}
+@media(max-height:690px){main{padding:16px}label{margin-top:7px}.panel{margin-top:8px}input,select{padding:8px}body{padding:8px}h1{font-size:22px;margin-bottom:10px}}
+#app form:has(#date){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:9px}
+ #app form #next,#app form:has(#from) label:has(#date){grid-column:1/-1}
+ #app form:has(#date) input,#app form:has(#date) select{padding-inline:6px;font-size:14px}
+ @media(max-width:365px){#app form:has(#date) input,#app form:has(#date) select{font-size:12px;padding-inline:3px}}
+ </style>
+<main><div id="app"></div><small>Демо · Данные вымышлены, заявка никуда не уйдёт</small></main>
+<script src="catalog17.js"></script><script src="demo.js"></script><script src="fit.js"></script></html>

@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Товарный Тиндер</title>
+  <style>
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: transparent;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+
+    .tinder-widget-container {
+      --tinder-accent: #211d18;
+      --tinder-accent-muted: #ded8cc;
+      --tinder-accent-warm: #f3c88b;
+      height: min(640px, calc(100vh - 48px)) !important;
+      min-height: 0;
+    }
+
+    .tinder-brand-mark {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 999px;
+      border: 6px solid #fff;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, .16);
+    }
+
+    .tinder-brand-heart {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--tinder-accent);
+      color: #fff;
+    }
+
+    .tinder-brand-heart svg {
+      width: 46%;
+      height: 46%;
+      filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .16));
+    }
+
+    .tinder-intro-showcase {
+      position: relative;
+      width: 100%;
+      height: 188px;
+      margin: 0 0 20px;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    .tinder-intro-showcase::before {
+      content: "";
+      position: absolute;
+      inset: 18px 22px;
+      border-radius: 32px;
+      background: linear-gradient(135deg, rgba(24, 24, 27, .08), rgba(24, 24, 27, .02));
+      filter: blur(.2px);
+      z-index: -1;
+    }
+
+    .tinder-intro-product {
+      position: absolute;
+      width: 128px;
+      height: 166px;
+      object-fit: cover;
+      border-radius: 24px;
+      border: 5px solid #fff;
+      box-shadow: 0 20px 38px rgba(24, 24, 27, .18);
+      animation: tinderFloat 4.8s ease-in-out infinite;
+    }
+
+    .tinder-intro-product:nth-child(1) {
+      transform: translateX(-88px) rotate(-9deg);
+      animation-delay: -.4s;
+    }
+
+    .tinder-intro-product:nth-child(2) {
+      width: 150px;
+      height: 184px;
+      z-index: 2;
+      transform: translateY(-4px);
+    }
+
+    .tinder-intro-product:nth-child(3) {
+      transform: translateX(88px) rotate(9deg);
+      animation-delay: -.9s;
+    }
+
+    .tinder-social-proof {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 0 0 22px;
+      color: #6d665e;
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -.01em;
+    }
+
+    .tinder-proof-avatars {
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto;
+    }
+
+    .tinder-proof-avatar {
+      width: 34px;
+      height: 34px;
+      margin-left: -8px;
+      border: 2px solid #fff;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: #c69257;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 950;
+      box-shadow: 0 8px 20px rgba(50, 42, 34, .14);
+    }
+
+    .tinder-proof-avatar:first-child {
+      margin-left: 0;
+    }
+
+    .tinder-proof-avatar:nth-child(2) { background: #b27b45; }
+    .tinder-proof-avatar:nth-child(3) { background: #8f6a43; }
+    .tinder-proof-avatar:nth-child(4) { background: #5d5144; }
+
+    .tinder-lead-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 20px;
+    }
+
+    .tinder-lead-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: #e2dfda;
+    }
+
+    .tinder-lead-dot.is-active {
+      width: 34px;
+      background: var(--tinder-accent);
+    }
+
+    .tinder-offer-timer {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      width: auto;
+      margin: 0 0 22px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #8b8177;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.25;
+      box-shadow: none;
+    }
+
+    .tinder-discount-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 120px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      background: var(--tinder-accent);
+      color: var(--tinder-accent-warm);
+      font-size: 24px;
+      font-weight: 950;
+      line-height: 1;
+    }
+
+    .tinder-offer-timer-value {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .02em;
+      color: var(--tinder-accent);
+      font-size: 20px;
+      font-weight: 950;
+    }
+
+    .tinder-lead-title {
+      margin: 0 0 14px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(29px, 6vw, 40px);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -.035em;
+      color: #211d18;
+    }
+
+    .tinder-lead-subtitle {
+      margin: 0 0 22px;
+      color: #8d857b;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -.02em;
+    }
+
+    .tinder-state-lead_form .tinder-social-proof {
+      margin-bottom: 24px;
+    }
+
+    .tinder-state-lead_form .tinder-user-name,
+    .tinder-state-lead_form .tinder-user-phone {
+      border-color: #e7e1d9 !important;
+      background: #fbf8f5 !important;
+      color: #211d18 !important;
+      border-radius: 24px !important;
+      padding: 17px 20px !important;
+      font-size: 18px !important;
+      font-weight: 700 !important;
+    }
+
+    .tinder-state-lead_form .tinder-user-name::placeholder,
+    .tinder-state-lead_form .tinder-user-phone::placeholder {
+      color: #aaa398;
+    }
+
+    .tinder-state-lead_form .tinder-consent {
+      accent-color: var(--tinder-accent);
+    }
+
+    .tinder-state-lead_form .tinder-submit-btn {
+      border-radius: 999px !important;
+      background: var(--tinder-accent-muted) !important;
+      color: #9e978c !important;
+      box-shadow: none !important;
+      padding: 18px 24px !important;
+      font-size: 18px !important;
+      cursor: not-allowed;
+    }
+
+    .tinder-state-lead_form .tinder-submit-btn.is-ready {
+      background: var(--tinder-accent) !important;
+      color: #fff !important;
+      box-shadow: 0 16px 36px rgba(33, 29, 24, .16) !important;
+      cursor: pointer;
+    }
+
+    .tinder-state-lead_form .tinder-submit-btn.is-ready:hover {
+      background: var(--tinder-accent) !important;
+      transform: none !important;
+    }
+
+    @keyframes tinderFloat {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -7px; }
+    }
+
+    @media (min-width: 521px) {
+      body {
+        padding: 16px;
+      }
+
+      .tinder-widget-container {
+        height: min(620px, calc(100vh - 32px)) !important;
+      }
+
+      .tinder-state-intro {
+        padding: 20px !important;
+      }
+
+      .tinder-brand-mark {
+        width: 96px;
+        height: 96px;
+        border-width: 5px;
+      }
+
+      .tinder-intro-showcase {
+        height: 160px;
+        margin-bottom: 14px;
+      }
+
+      .tinder-intro-product {
+        width: 112px;
+        height: 144px;
+      }
+
+      .tinder-intro-product:nth-child(1) {
+        transform: translateX(-80px) rotate(-9deg);
+      }
+
+      .tinder-intro-product:nth-child(2) {
+        width: 136px;
+        height: 164px;
+      }
+
+      .tinder-intro-product:nth-child(3) {
+        transform: translateX(80px) rotate(9deg);
+      }
+
+      .tinder-state-intro h2 {
+        font-size: 29px !important;
+        margin-bottom: 10px !important;
+      }
+
+      .tinder-state-intro p {
+        font-size: 15px !important;
+        line-height: 1.45 !important;
+        margin-bottom: 14px !important;
+      }
+
+      .tinder-state-intro .tinder-social-proof {
+        margin-bottom: 16px;
+      }
+
+      .tinder-btn-start {
+        padding: 14px 20px !important;
+      }
+
+      .tinder-state-lead_form {
+        padding: 22px !important;
+      }
+
+      .tinder-lead-title {
+        font-size: 33px;
+        margin-bottom: 10px;
+      }
+
+      .tinder-lead-subtitle {
+        margin-bottom: 16px;
+      }
+
+      .tinder-state-lead_form .tinder-social-proof {
+        margin-bottom: 18px;
+      }
+
+      .tinder-state-lead_form .tinder-user-name,
+      .tinder-state-lead_form .tinder-user-phone {
+        padding: 15px 18px !important;
+      }
+
+      .tinder-state-lead_form .tinder-submit-btn {
+        padding: 16px 20px !important;
+        font-size: 17px !important;
+      }
+    }
+
+    @media (max-width: 520px) {
+      html,
+      body {
+        width: 100%;
+        min-height: 100%;
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+      }
+
+      body {
+        padding: 0;
+        display: block;
+        background: #ffffff;
+      }
+
+      .tinder-widget-container {
+        width: 100% !important;
+        max-width: none !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        min-height: 100vh !important;
+        min-height: 100dvh !important;
+        margin: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+
+      .tinder-btn-close {
+        top: max(14px, env(safe-area-inset-top)) !important;
+        right: 14px !important;
+        width: 44px !important;
+        height: 44px !important;
+        background: rgba(255,255,255,.78) !important;
+      }
+
+      .tinder-state-intro,
+      .tinder-state-summary,
+      .tinder-state-lead_form,
+      .tinder-state-success {
+        padding: 22px !important;
+        padding-top: max(56px, calc(env(safe-area-inset-top) + 48px)) !important;
+      }
+
+      .tinder-state-summary {
+        padding-bottom: max(18px, env(safe-area-inset-bottom)) !important;
+      }
+
+      .tinder-state-swiping {
+        padding: max(12px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom)) !important;
+      }
+
+      .tinder-swipe-header {
+        padding-right: 58px;
+        margin-top: 2px !important;
+      }
+
+      .tinder-cards-container {
+        max-width: min(100%, 380px) !important;
+      }
+
+      .tinder-card-copy {
+        font-size: 15px !important;
+        line-height: 1.45 !important;
+      }
+
+      .tinder-brand-mark {
+        width: 96px;
+        height: 96px;
+      }
+
+      .tinder-intro-showcase {
+        height: clamp(178px, 43vw, 208px);
+        margin-bottom: 18px;
+      }
+
+      .tinder-intro-product {
+        width: clamp(124px, 31vw, 148px);
+        height: clamp(158px, 40vw, 188px);
+      }
+
+      .tinder-intro-product:nth-child(2) {
+        width: clamp(146px, 36vw, 168px);
+        height: clamp(176px, 44vw, 204px);
+      }
+
+      .tinder-intro-product:nth-child(1) {
+        transform: translateX(-96px) rotate(-9deg);
+      }
+
+      .tinder-intro-product:nth-child(3) {
+        transform: translateX(96px) rotate(9deg);
+      }
+
+      .tinder-social-proof {
+        gap: 12px;
+        margin-bottom: 22px;
+        font-size: 16px;
+      }
+
+      .tinder-proof-avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+      }
+
+      .tinder-lead-dots {
+        margin-bottom: 24px;
+      }
+
+      .tinder-offer-timer {
+        gap: 10px;
+        margin-bottom: 26px;
+        font-size: 16px;
+        flex-wrap: wrap;
+      }
+
+      .tinder-discount-pill {
+        min-width: 116px;
+        padding: 13px 22px;
+        font-size: 24px;
+      }
+
+      .tinder-offer-timer-value {
+        font-size: 20px;
+      }
+
+      .tinder-lead-title {
+        font-size: clamp(31px, 8vw, 38px);
+      }
+
+      .tinder-lead-subtitle {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- Тиндер  -->
+
+<!-- Начало кода виджета Товарный Тиндер (блок T123) -->
+<div class="tinder-widget-container w-full max-w-sm mx-auto bg-zinc-50 rounded-[2.5rem] shadow-2xl overflow-hidden border-4 border-white relative h-[680px] flex flex-col font-sans" style="font-family: 'Inter', sans-serif;">
+  
+  <!-- Close Button -->
+  <button class="tinder-btn-close absolute top-4 right-4 z-50 w-8 h-8 flex items-center justify-center bg-white/70 backdrop-blur-md hover:bg-white text-zinc-400 hover:text-zinc-700 rounded-full transition-all shadow-sm">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+  </button>
+
+  <!-- Intro State -->
+  <div class="tinder-state-intro flex-1 flex flex-col items-center justify-center p-7 text-center bg-gradient-to-b from-white to-zinc-100 transition-opacity duration-300">
+    <div class="mb-3">
+      <div class="tinder-brand-mark tinder-brand-heart" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.08C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+    </div>
+    <div class="tinder-intro-showcase" aria-hidden="true">
+      <img class="tinder-intro-product" src="assets/fvsport-tinder/top-rise-yellow.jpg" alt="" />
+      <img class="tinder-intro-product" src="assets/fvsport-tinder/top-impuls-goluboy.jpg" alt="" />
+      <img class="tinder-intro-product" src="assets/fvsport-tinder/crop-top-portu-blue.jpg" alt="" />
+    </div>
+    <h2 class="text-3xl font-black text-zinc-950 mb-3 leading-tight">Подбери свой<br/>топ на лето</h2>
+    <p class="text-zinc-500 mb-5 text-base leading-relaxed">Свайпай вправо, если нравится. Влево — если не твоё. В конце соберём подборку и пришлём со скидкой 10% на первый заказ.</p>
+    <div class="tinder-social-proof" aria-label="1240 человек выбрали подборку">
+      <div class="tinder-proof-avatars" aria-hidden="true">
+        <span class="tinder-proof-avatar">A</span>
+        <span class="tinder-proof-avatar">M</span>
+        <span class="tinder-proof-avatar">E</span>
+        <span class="tinder-proof-avatar">K</span>
+      </div>
+      <span>1 240 выбрали подборку</span>
+    </div>
+    <button class="tinder-btn-start w-full bg-zinc-950 hover:bg-zinc-800 text-white font-bold py-4 px-6 rounded-2xl transition-all shadow-lg shadow-zinc-300 flex items-center justify-center gap-2 text-lg hover:scale-[1.02]">
+      Поехали
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+    </button>
+  </div>
+
+  <!-- Swiping State -->
+  <div class="tinder-state-swiping flex-1 relative p-4 flex flex-col hidden transition-opacity duration-300">
+    <div class="tinder-swipe-header flex items-center gap-3 mb-4 mt-2">
+      <button class="tinder-btn-back inline-flex items-center gap-1 text-xs font-bold text-zinc-400 hover:text-zinc-900 transition-colors" type="button">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+        Назад
+      </button>
+      <div class="tinder-progress-track h-1.5 flex-1 overflow-hidden rounded-full bg-zinc-200" aria-hidden="true">
+        <div class="tinder-progress-bar h-full w-0 rounded-full bg-zinc-950 transition-all duration-300"></div>
+      </div>
+    </div>
+    <div class="tinder-cards-container flex-1 relative w-full max-w-[320px] mx-auto">
+      <!-- Cards will be injected here by JS -->
+    </div>
+  </div>
+
+  <!-- Summary State -->
+  <div class="tinder-state-summary flex-1 min-h-0 flex flex-col p-6 bg-white hidden transition-opacity duration-300">
+    <div class="text-center mb-4 shrink-0">
+      <div class="w-14 h-14 bg-zinc-950 rounded-full flex items-center justify-center mx-auto mb-4">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+      </div>
+      <h2 class="tinder-summary-title text-2xl font-black text-zinc-950 mb-2">Твоя подборка готова</h2>
+      <p class="tinder-summary-text text-zinc-500 text-base leading-relaxed">Тебе понравилось 0 топов.</p>
+    </div>
+    <div class="tinder-liked-list min-h-0 flex-1 overflow-y-auto overscroll-contain mb-4 space-y-3 pr-2">
+      <!-- Liked items will be injected here -->
+    </div>
+    <div class="shrink-0 pt-2 bg-white">
+      <button class="tinder-btn-lead w-full bg-zinc-950 hover:bg-zinc-800 text-white font-bold py-4 px-6 rounded-2xl transition-all shadow-lg shadow-zinc-300 hover:scale-[1.02]">
+        Получить подборку и скидку
+      </button>
+    </div>
+  </div>
+
+  <!-- Lead Form State -->
+  <div class="tinder-state-lead_form flex-1 flex flex-col justify-start p-8 bg-white hidden transition-opacity duration-300">
+    <div class="tinder-lead-dots" aria-hidden="true">
+      <span class="tinder-lead-dot"></span>
+      <span class="tinder-lead-dot"></span>
+      <span class="tinder-lead-dot is-active"></span>
+      <span class="tinder-lead-dot"></span>
+    </div>
+    <div class="tinder-offer-timer" aria-live="polite">
+      <span class="tinder-discount-pill">-10%</span>
+      <span>закреплено на</span>
+      <span class="tinder-offer-timer-value">23:59:59</span>
+    </div>
+    <div class="text-center">
+      <h2 class="tinder-lead-title">Куда отправить подборку?</h2>
+      <p class="tinder-lead-subtitle">Пришлём выбранные модели, актуальные размеры и бонус на первый заказ.</p>
+    </div>
+    <div class="tinder-social-proof" aria-label="1240 клиентов уже получили подборку">
+      <div class="tinder-proof-avatars" aria-hidden="true">
+        <span class="tinder-proof-avatar">A</span>
+        <span class="tinder-proof-avatar">M</span>
+        <span class="tinder-proof-avatar">E</span>
+        <span class="tinder-proof-avatar">K</span>
+      </div>
+      <span>1 240 клиентов уже получили подборку</span>
+    </div>
+    <form class="tinder-lead-form space-y-4">
+      <div>
+        <input type="text" required placeholder="Имя" class="tinder-user-name w-full px-5 py-4 rounded-2xl border-2 border-zinc-100 focus:ring-0 focus:border-zinc-950 outline-none transition-all bg-zinc-50 focus:bg-white font-medium">
+      </div>
+      <div>
+        <input type="text" required placeholder="Telegram или телефон" class="tinder-user-phone w-full px-5 py-4 rounded-2xl border-2 border-zinc-100 focus:ring-0 focus:border-zinc-950 outline-none transition-all bg-zinc-50 focus:bg-white font-medium">
+      </div>
+      <label class="flex items-start gap-2 text-left text-xs leading-snug text-zinc-500 font-medium">
+        <input type="checkbox" class="tinder-consent mt-0.5 w-4 h-4 accent-zinc-950 shrink-0" required>
+        <span>Согласен(на) на обработку персональных данных</span>
+      </label>
+      <button type="submit" class="tinder-submit-btn w-full bg-zinc-950 hover:bg-zinc-800 text-white font-bold py-4 px-6 rounded-2xl transition-all shadow-lg shadow-zinc-300 flex items-center justify-center mt-4">
+        Получить подборку и бонус
+      </button>
+    </form>
+  </div>
+
+  <!-- Success State -->
+  <div class="tinder-state-success flex-1 flex flex-col items-center justify-center p-8 text-center bg-white hidden transition-opacity duration-300">
+    <div class="w-24 h-24 bg-zinc-950 rounded-full flex items-center justify-center mb-6">
+      <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+    </div>
+    <h2 class="text-3xl font-black text-zinc-950 mb-4">Готово! Скоро напишем 💌</h2>
+    <p class="text-zinc-500 mb-8 text-lg">Уже отправляем твою подборку и промокод в Telegram. До встречи в FV SPORT!</p>
+    <a href="https://fvsport.com/category/woman/topy/" target="_blank" rel="noopener" class="w-full bg-zinc-950 hover:bg-zinc-800 text-white font-bold py-4 px-6 rounded-2xl transition-all shadow-lg shadow-zinc-300 inline-flex items-center justify-center">
+      Перейти в каталог
+    </a>
+  </div>
+</div>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<script>
+(function() {
+  const PRODUCTS = [
+    {
+      id: 1,
+      title: 'Топ Импульс Голубой',
+      brand: 'FVSPORT',
+      price: '5 500 ₽',
+      description: 'Спокойный голубой, мягкая поддержка. Для йоги и пилатеса.',
+      image: 'assets/fvsport-tinder/top-impuls-goluboy.jpg',
+      url: 'https://fvsport.com/top-impuls-goluboy/'
+    },
+    {
+      id: 2,
+      title: 'Топ Райз Желтый',
+      brand: 'SPORT ANGEL',
+      price: '7 300 ₽',
+      description: 'Яркий цвет лета, открытая спина. Заметят даже в зале.',
+      image: 'assets/fvsport-tinder/top-rise-yellow.jpg',
+      url: 'https://fvsport.com/top-rise-yellow/'
+    },
+    {
+      id: 3,
+      title: 'Топ Ангел Белый',
+      brand: 'KRUG',
+      price: '9 500 ₽',
+      description: 'Премиум-силуэт, тонкие линии. Для тех, кто выбирает чистоту.',
+      image: 'assets/fvsport-tinder/top-angel-white.jpg',
+      url: 'https://fvsport.com/top-angel-white/'
+    },
+    {
+      id: 4,
+      title: 'Топ Эстела Малиновый',
+      brand: 'PerEach',
+      price: '3 500 ₽',
+      description: 'Глубокий малиновый, базовая модель. Подойдёт на каждый день.',
+      image: 'assets/fvsport-tinder/top-estela-malina.jpg',
+      url: 'https://fvsport.com/top-estela-krasnyy/'
+    },
+    {
+      id: 5,
+      title: 'Топ Тонус Кофейный',
+      brand: 'FVSPORT',
+      price: '4 300 ₽',
+      description: 'Натуральный оттенок, минимализм. Универсальная база гардероба.',
+      image: 'assets/fvsport-tinder/top-tonus-coffee.jpg',
+      url: 'https://fvsport.com/top-leap-coffee/'
+    },
+    {
+      id: 6,
+      title: 'Топ в Центре Внимания Освежающий Зелёный',
+      brand: 'Raqueta',
+      price: '8 500 ₽',
+      description: 'Свежий зелёный, теннисный крой. Энергия и движение.',
+      image: 'assets/fvsport-tinder/top-spotlight-green.jpg',
+      url: 'https://fvsport.com/top-spotlight-refreshing-green/'
+    },
+    {
+      id: 7,
+      title: 'Топ Софт Алый Меланж',
+      brand: 'FVSPORT',
+      price: '6 100 ₽',
+      description: 'Тёплый алый меланж, плотная ткань. Для интенсивных тренировок.',
+      image: 'assets/fvsport-tinder/top-soft-red.jpg',
+      url: 'https://fvsport.com/top-soft-alyy-melanzh/'
+    },
+    {
+      id: 8,
+      title: 'Кроп-топ Порту Синий',
+      brand: 'SPORT ANGEL',
+      price: '6 900 ₽',
+      description: 'Глубокий синий, укороченный силуэт. Для жарких дней.',
+      image: 'assets/fvsport-tinder/crop-top-portu-blue.jpg',
+      url: 'https://fvsport.com/krop-top-portu-siniy/'
+    }
+  ];
+
+  const LEAD_CONFIG = Object.assign({
+    webhookUrl: 'https://widgets0-production.up.railway.app',
+    webhookSecret: '',
+    source: 'tinder-product',
+    telegramBotToken: '',
+    telegramChatId: '',
+    storageKey: 'widget_leads'
+  }, window.WIDGET_LEAD_CONFIG || {});
+
+  const leadParams = new URLSearchParams(window.location.search);
+  const accentColor = leadParams.get('accentColor');
+  if (leadParams.get('webhookUrl')) {
+    LEAD_CONFIG.webhookUrl = leadParams.get('webhookUrl');
+  }
+  if (leadParams.get('webhookSecret')) {
+    LEAD_CONFIG.webhookSecret = leadParams.get('webhookSecret');
+  }
+  if (leadParams.get('source')) {
+    LEAD_CONFIG.source = leadParams.get('source');
+  }
+  const pageUrl = leadParams.get('pageUrl') || document.referrer || window.location.href.split('?')[0];
+
+  function applyAccentColor(widget) {
+    if (!accentColor || !widget) return;
+    widget.style.setProperty('--tinder-accent', accentColor);
+    widget.style.setProperty('--tinder-accent-muted', accentColor + '33');
+  }
+
+  function formatLeadMessage(lead) {
+    return [
+      'Новая заявка',
+      'Виджет: ' + lead.widget,
+      lead.name ? 'Имя: ' + lead.name : '',
+      lead.phone ? 'Telegram или телефон: ' + lead.phone : '',
+      lead.discount ? 'Скидка: ' + lead.discount : '',
+      lead.selectedProducts && lead.selectedProducts.length ? 'Выбрано: ' + lead.selectedProducts.join(', ') : '',
+      lead.productLinks && lead.productLinks.length ? 'Ссылки: ' + lead.productLinks.join(', ') : '',
+      'Страница: ' + lead.page,
+      'Время: ' + lead.createdAt
+    ].filter(Boolean).join('\n');
+  }
+
+  async function sendWidgetLead(payload) {
+    const lead = Object.assign({}, payload, {
+      source: payload.source || LEAD_CONFIG.source,
+      page: pageUrl,
+      createdAt: new Date().toISOString()
+    });
+
+    if (LEAD_CONFIG.webhookUrl) {
+      const response = await fetch(LEAD_CONFIG.webhookUrl, {
+        method: 'POST',
+        headers: Object.assign({ 'Content-Type': 'application/json' }, LEAD_CONFIG.webhookSecret ? { 'X-Webhook-Secret': LEAD_CONFIG.webhookSecret } : {}),
+        body: JSON.stringify(lead)
+      });
+      if (!response.ok) throw new Error('Webhook error: ' + response.status);
+      return { mode: 'webhook', lead };
+    }
+
+    if (LEAD_CONFIG.telegramBotToken && LEAD_CONFIG.telegramChatId) {
+      const url = 'https://api.telegram.org/bot' + LEAD_CONFIG.telegramBotToken +
+        '/sendMessage?chat_id=' + encodeURIComponent(LEAD_CONFIG.telegramChatId) +
+        '&text=' + encodeURIComponent(formatLeadMessage(lead));
+      await new Promise(resolve => {
+        const img = new Image();
+        const done = () => resolve();
+        img.onload = done;
+        img.onerror = done;
+        img.src = url;
+        setTimeout(done, 2500);
+      });
+      return { mode: 'telegram', lead };
+    }
+
+    const leads = JSON.parse(localStorage.getItem(LEAD_CONFIG.storageKey) || '[]');
+    leads.push(lead);
+    localStorage.setItem(LEAD_CONFIG.storageKey, JSON.stringify(leads));
+    console.info('Заявка сохранена локально. Подключите WIDGET_LEAD_CONFIG для отправки.');
+    return { mode: 'local', lead };
+  }
+
+  // Initialize ALL widgets on the page safely
+  const widgets = document.querySelectorAll('.tinder-widget-container:not(.tinder-initialized)');
+  
+  widgets.forEach(widget => {
+    widget.classList.add('tinder-initialized');
+    applyAccentColor(widget);
+
+    let currentCards = [...PRODUCTS];
+    let likedItems = [];
+    let swipedHistory = [];
+    let isDragging = false;
+    let startX = 0;
+    let currentX = 0;
+    let offerDeadline = Date.now() + (24 * 60 * 60 * 1000);
+    let offerTimerInterval = null;
+
+    function switchState(stateId) {
+      ['intro', 'swiping', 'summary', 'lead_form', 'success'].forEach(id => {
+        const el = widget.querySelector('.tinder-state-' + id);
+        if (el) {
+          el.classList.add('hidden');
+          el.style.opacity = '0';
+        }
+      });
+      const targetEl = widget.querySelector('.tinder-state-' + stateId);
+      if (targetEl) {
+        targetEl.classList.remove('hidden');
+        setTimeout(() => { targetEl.style.opacity = '1'; }, 50);
+      }
+
+      if (stateId === 'lead_form') {
+        startOfferTimer();
+      } else if (stateId === 'success') {
+        stopOfferTimer();
+      }
+    }
+
+    function formatTimer(msLeft) {
+      const totalSeconds = Math.max(0, Math.floor(msLeft / 1000));
+      const hours = Math.floor(totalSeconds / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+      return [hours, minutes, seconds].map(value => String(value).padStart(2, '0')).join(':');
+    }
+
+    function updateOfferTimer() {
+      const timerEl = widget.querySelector('.tinder-offer-timer-value');
+      if (!timerEl) return;
+
+      const msLeft = offerDeadline - Date.now();
+      if (msLeft <= 0) {
+        offerDeadline = Date.now() + (24 * 60 * 60 * 1000);
+      }
+      timerEl.textContent = formatTimer(offerDeadline - Date.now());
+    }
+
+    function startOfferTimer() {
+      updateOfferTimer();
+      if (offerTimerInterval) return;
+      offerTimerInterval = setInterval(updateOfferTimer, 1000);
+    }
+
+    function stopOfferTimer() {
+      if (!offerTimerInterval) return;
+      clearInterval(offerTimerInterval);
+      offerTimerInterval = null;
+    }
+
+    function updateLeadCopy() {
+      const subtitle = widget.querySelector('.tinder-lead-subtitle');
+      if (!subtitle) return;
+
+      subtitle.innerText = 'Пришлём выбранные модели, актуальные размеры и бонус на первый заказ.';
+    }
+
+    function renderCards() {
+      const container = widget.querySelector('.tinder-cards-container');
+      container.innerHTML = '';
+      
+      const progressBar = widget.querySelector('.tinder-progress-bar');
+      if (progressBar) {
+        const completed = Math.max(PRODUCTS.length - currentCards.length, 0);
+        progressBar.style.width = `${Math.min((completed / PRODUCTS.length) * 100, 100)}%`;
+      }
+
+      const backBtn = widget.querySelector('.tinder-btn-back');
+      if (backBtn) {
+        backBtn.disabled = swipedHistory.length === 0;
+        backBtn.classList.toggle('opacity-30', swipedHistory.length === 0);
+      }
+
+      if (currentCards.length === 0) {
+        setTimeout(showSummary, 300);
+        return;
+      }
+
+      // Render cards from back to front
+      for (let i = currentCards.length - 1; i >= 0; i--) {
+        const item = currentCards[i];
+        const isFront = i === 0;
+        
+        const card = document.createElement('div');
+        card.className = `absolute w-full h-full bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100 touch-none origin-bottom transition-transform duration-300 ease-out`;
+        card.style.zIndex = 10 - i;
+        
+        if (!isFront) {
+          card.style.transform = `scale(${1 - (i * 0.05)}) translateY(${i * 15}px)`;
+        }
+
+        card.innerHTML = `
+          <div class="relative w-full h-3/5">
+            <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover pointer-events-none" referrerpolicy="no-referrer" />
+            <div class="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/60 pointer-events-none"></div>
+            
+            <div class="like-badge absolute top-8 left-6 bg-emerald-500 text-white px-6 py-2 rounded-full font-black text-2xl border-4 border-white transform -rotate-12 shadow-lg opacity-0 transition-opacity">ХОЧУ!</div>
+            <div class="nope-badge absolute top-8 right-6 bg-zinc-900 text-white px-6 py-2 rounded-full font-black text-2xl border-4 border-white transform rotate-12 shadow-lg opacity-0 transition-opacity">НЕ МОЁ</div>
+
+            <div class="absolute bottom-4 left-4 right-4 text-white">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="font-bold text-xs tracking-[0.18em] uppercase">${item.brand}</span>
+                <span class="h-1 w-1 rounded-full bg-white/70"></span>
+                <span class="font-bold text-xs tracking-wide">${item.price}</span>
+              </div>
+              <h3 class="text-2xl font-bold leading-tight">${item.title}</h3>
+            </div>
+          </div>
+          <div class="p-5 h-2/5 flex flex-col justify-between bg-white">
+            <div>
+              <p class="text-xs font-black tracking-[0.16em] uppercase text-zinc-400 mb-1">${item.brand}</p>
+              <p class="text-2xl font-black text-zinc-950 leading-none mb-3">${item.price}</p>
+              <p class="tinder-card-copy text-zinc-600 text-[17px] leading-relaxed">${item.description}</p>
+            </div>
+            ${isFront ? `
+            <div class="grid grid-cols-2 gap-3 mt-4">
+              <button class="btn-nope h-14 px-5 rounded-2xl bg-white border-2 border-zinc-100 flex items-center justify-center gap-2 text-zinc-700 hover:bg-zinc-50 transition-all shadow-sm font-black text-base">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                Не моё
+              </button>
+              <button class="btn-like h-14 px-5 rounded-2xl bg-zinc-950 border-2 border-zinc-950 flex items-center justify-center gap-2 text-white hover:bg-zinc-800 transition-all shadow-lg shadow-zinc-200 font-black text-base">
+                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                Хочу
+              </button>
+            </div>` : ''}
+          </div>
+        `;
+
+        if (isFront) {
+          setupDragEvents(card, item);
+          
+          // Setup button clicks
+          const btnNope = card.querySelector('.btn-nope');
+          const btnLike = card.querySelector('.btn-like');
+          if (btnNope) btnNope.addEventListener('click', () => swipeCard(card, item, 'left'));
+          if (btnLike) btnLike.addEventListener('click', () => swipeCard(card, item, 'right'));
+        }
+
+        container.appendChild(card);
+      }
+    }
+
+    function setupDragEvents(card, item) {
+      const handleStart = (e) => {
+        isDragging = true;
+        startX = e.type.includes('mouse') ? e.pageX : e.touches[0].pageX;
+        card.style.transition = 'none';
+        
+        if (e.type.includes('mouse')) {
+          document.addEventListener('mousemove', handleMove, { passive: false });
+          document.addEventListener('mouseup', handleEnd);
+        } else {
+          document.addEventListener('touchmove', handleMove, { passive: false });
+          document.addEventListener('touchend', handleEnd);
+        }
+      };
+
+      const handleMove = (e) => {
+        if (!isDragging) return;
+        e.preventDefault();
+        const x = e.type.includes('mouse') ? e.pageX : e.touches[0].pageX;
+        currentX = x - startX;
+        
+        const rotate = currentX * 0.05;
+        card.style.transform = `translateX(${currentX}px) rotate(${rotate}deg)`;
+
+        // Opacity for badges
+        const likeBadge = card.querySelector('.like-badge');
+        const nopeBadge = card.querySelector('.nope-badge');
+        if (currentX > 0) {
+          likeBadge.style.opacity = Math.min(currentX / 100, 1);
+          nopeBadge.style.opacity = 0;
+        } else {
+          nopeBadge.style.opacity = Math.min(Math.abs(currentX) / 100, 1);
+          likeBadge.style.opacity = 0;
+        }
+      };
+
+      const handleEnd = () => {
+        if (!isDragging) return;
+        isDragging = false;
+        
+        document.removeEventListener('mousemove', handleMove);
+        document.removeEventListener('mouseup', handleEnd);
+        document.removeEventListener('touchmove', handleMove);
+        document.removeEventListener('touchend', handleEnd);
+
+        card.style.transition = 'transform 0.3s ease-out, opacity 0.3s ease-out';
+
+        if (currentX > 100) {
+          swipeCard(card, item, 'right');
+        } else if (currentX < -100) {
+          swipeCard(card, item, 'left');
+        } else {
+          // Reset
+          card.style.transform = 'translateX(0px) rotate(0deg)';
+          card.querySelector('.like-badge').style.opacity = 0;
+          card.querySelector('.nope-badge').style.opacity = 0;
+        }
+        currentX = 0;
+      };
+
+      card.addEventListener('mousedown', handleStart);
+      card.addEventListener('touchstart', handleStart, { passive: true });
+    }
+
+    function swipeCard(card, item, direction) {
+      const throwX = direction === 'right' ? window.innerWidth : -window.innerWidth;
+      const rotate = direction === 'right' ? 30 : -30;
+      
+      card.style.transition = 'transform 0.5s ease-out, opacity 0.5s ease-out';
+      card.style.transform = `translateX(${throwX}px) rotate(${rotate}deg)`;
+      card.style.opacity = '0';
+
+      if (direction === 'right') {
+        likedItems.push(item);
+      }
+      swipedHistory.push({ item, direction });
+
+      setTimeout(() => {
+        currentCards.shift();
+        renderCards();
+      }, 300);
+    }
+
+    function goBack() {
+      const previous = swipedHistory.pop();
+      if (!previous) return;
+
+      currentCards.unshift(previous.item);
+      if (previous.direction === 'right') {
+        const likedIndex = likedItems.findIndex(item => item.id === previous.item.id);
+        if (likedIndex > -1) likedItems.splice(likedIndex, 1);
+      }
+
+      renderCards();
+    }
+
+    function showSummary() {
+      const title = widget.querySelector('.tinder-summary-title');
+      const text = widget.querySelector('.tinder-summary-text');
+      const leadButton = widget.querySelector('.tinder-btn-lead');
+      const likedCount = likedItems.length;
+
+      if (likedCount >= 3) {
+        if (title) title.innerText = 'Твоя летняя подборка готова ✨';
+        if (text) text.innerText = `Тебе понравилось ${likedCount} топов. Сохраним подборку и пришлём её в Telegram вместе со скидкой 10% на первый заказ из этой коллекции.`;
+        if (leadButton) leadButton.innerText = 'Получить подборку и скидку';
+      } else if (likedCount > 0) {
+        const word = likedCount === 1 ? 'топ' : 'топа';
+        if (title) title.innerText = 'У тебя точный вкус';
+        if (text) text.innerText = `Ты выбрала ${likedCount} ${word} из 8 — видно, что ищешь именно своё. Оставь контакт — пришлём твою подборку и скидку 10%, чтобы забрать понравившееся.`;
+        if (leadButton) leadButton.innerText = 'Получить подборку и скидку';
+      } else {
+        if (title) title.innerText = 'Ничего не зацепило?';
+        if (text) text.innerText = 'Бывает. У нас постоянно выходят новые коллекции. Оставь контакт — напишем первой, когда появятся свежие модели в твоём стиле.';
+        if (leadButton) leadButton.innerText = 'Сообщить о новинках';
+      }
+
+      const list = widget.querySelector('.tinder-liked-list');
+      if (list) list.innerHTML = '';
+
+      if (likedItems.length > 0) {
+        likedItems.forEach(item => {
+          if (list) {
+            list.innerHTML += `
+              <div class="flex items-center gap-4 p-3 bg-slate-50 rounded-2xl border border-slate-100">
+                <img src="${item.image}" alt="${item.title}" class="w-16 h-16 rounded-xl object-cover" referrerpolicy="no-referrer" />
+                <div>
+                  <h4 class="font-bold text-slate-800 leading-tight mb-1">${item.title}</h4>
+                  <p class="text-xs text-slate-500 line-clamp-1">${item.brand} · ${item.price}</p>
+                </div>
+              </div>
+            `;
+          }
+        });
+      } else {
+        if (list) {
+          list.innerHTML = `
+            <div class="text-center text-slate-500 py-8 bg-slate-50 rounded-2xl border border-slate-100">
+              Пока без лайков. Оставь контакт — пришлём новые модели, когда появится что-то в твоём стиле.
+            </div>
+          `;
+        }
+      }
+
+      switchState('summary');
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 }, colors: ['#111111', '#d4d4d8', '#ffffff'] });
+      }
+    }
+
+    function isPhoneLike(value) {
+      const trimmed = value.trim();
+      return /^[+\d\s()\-]+$/.test(trimmed) && trimmed.replace(/\D/g, '').length > 0;
+    }
+
+    function formatPhone(value) {
+      let digits = value.replace(/\D/g, '');
+      if (digits.startsWith('8')) digits = '7' + digits.slice(1);
+      if (!digits.startsWith('7')) digits = '7' + digits;
+      digits = digits.slice(0, 11);
+
+      let result = '+7';
+      if (digits.length > 1) result += ' (' + digits.slice(1, 4);
+      if (digits.length >= 4) result += ') ' + digits.slice(4, 7);
+      if (digits.length >= 7) result += '-' + digits.slice(7, 9);
+      if (digits.length >= 9) result += '-' + digits.slice(9, 11);
+      return result;
+    }
+
+    // Bind UI events
+    const btnClose = widget.querySelector('.tinder-btn-close');
+    if (btnClose) {
+      btnClose.addEventListener('click', () => {
+        widget.style.display = 'none';
+      });
+    }
+
+    const btnStart = widget.querySelector('.tinder-btn-start');
+    if (btnStart) {
+      btnStart.addEventListener('click', () => {
+        switchState('swiping');
+        renderCards();
+      });
+    }
+
+    const btnBack = widget.querySelector('.tinder-btn-back');
+    if (btnBack) {
+      btnBack.addEventListener('click', goBack);
+    }
+
+    const btnLead = widget.querySelector('.tinder-btn-lead');
+    if (btnLead) {
+      btnLead.addEventListener('click', () => {
+        updateLeadCopy();
+        switchState('lead_form');
+      });
+    }
+
+    const leadForm = widget.querySelector('.tinder-lead-form');
+    if (leadForm) {
+      const maskedContactInput = widget.querySelector('.tinder-user-phone');
+      if (maskedContactInput) {
+        maskedContactInput.addEventListener('input', () => {
+          if (isPhoneLike(maskedContactInput.value)) {
+            maskedContactInput.value = formatPhone(maskedContactInput.value);
+          }
+        });
+      }
+
+      const leadNameInput = widget.querySelector('.tinder-user-name');
+      const consentInputForReady = widget.querySelector('.tinder-consent');
+      const submitButtonForReady = widget.querySelector('.tinder-submit-btn');
+
+      function syncSubmitReady() {
+        const hasName = leadNameInput && leadNameInput.value.trim().length > 0;
+        const hasContact = maskedContactInput && maskedContactInput.value.trim().length > 0;
+        const hasConsent = consentInputForReady && consentInputForReady.checked;
+        if (submitButtonForReady) {
+          submitButtonForReady.classList.toggle('is-ready', !!(hasName && hasContact && hasConsent));
+        }
+      }
+
+      if (leadNameInput) leadNameInput.addEventListener('input', syncSubmitReady);
+      if (maskedContactInput) maskedContactInput.addEventListener('input', syncSubmitReady);
+      if (consentInputForReady) consentInputForReady.addEventListener('change', syncSubmitReady);
+      syncSubmitReady();
+
+      leadForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const btnSubmit = widget.querySelector('.tinder-submit-btn');
+        const nameInput = widget.querySelector('.tinder-user-name');
+        const phoneInput = widget.querySelector('.tinder-user-phone');
+        const consentInput = widget.querySelector('.tinder-consent');
+        const defaultText = btnSubmit.innerHTML;
+
+        if (consentInput && !consentInput.checked) {
+          alert('Нужно согласие на обработку персональных данных.');
+          return;
+        }
+
+        if (phoneInput && isPhoneLike(phoneInput.value) && phoneInput.value.replace(/\D/g, '').length !== 11) {
+          alert('Введите телефон полностью: +7 (999) 999-99-99.');
+          return;
+        }
+
+        btnSubmit.disabled = true;
+        btnSubmit.innerHTML = 'Отправка...';
+
+        try {
+          await sendWidgetLead({
+            widget: 'Товарный Тиндер для FV SPORT',
+            name: nameInput ? nameInput.value : '',
+            phone: phoneInput ? phoneInput.value : '',
+            selectedProducts: likedItems.map(item => `${item.title} — ${item.brand} — ${item.price}`),
+            productLinks: likedItems.map(item => item.url),
+            discount: '10% на первый заказ',
+            'Согласие на обработку персональных данных': 'Да'
+          });
+          switchState('success');
+        } catch (error) {
+          console.error(error);
+          btnSubmit.disabled = false;
+          btnSubmit.innerHTML = defaultText;
+          alert('Не получилось отправить заявку. Проверьте настройки отправки и попробуйте еще раз.');
+        }
+      });
+    }
+
+    if (new URLSearchParams(window.location.search).get('preview') === 'swiping') {
+      switchState('swiping');
+      renderCards();
+    }
+
+  }); // End of widgets.forEach
+})();
+</script>
+<!-- Конец кода виджета Товарный Тиндер -->
+</body>
+</html>

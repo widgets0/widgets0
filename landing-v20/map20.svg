@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+<defs>
+ <pattern id="district" width="175" height="128" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+ <rect width="175" height="128" fill="#ebe9df"/>
+ <path d="M0 0H175V128H0ZM75 0V128M0 55H175" fill="none" stroke="#fff" stroke-width="9"/>
+ <path d="M18 18H48V38M95 18H152M96 35H133M21 75V108H60M97 71V108H117M139 108H155V74" fill="none" stroke="#dbd9cd" stroke-width="11"/>
+ </pattern>
+ <path id="road" d="M-25 255L182 160Q225 140 270 170L621 395M82 -20L310 470M405 -15L155 460M-20 354L643 48" fill="none"/>
+</defs>
+<rect width="600" height="450" fill="url(#district)"/>
+<path fill="#b9dfa8" d="M0 0H93L142 105L0 170ZM382 450L440 319L606 395V460ZM193 0H358L292 115L224 83Z"/>
+<path d="M580 -34C610 137 375 98 447 288S584 410 515 486" stroke="#a2dafa" stroke-width="76" fill="none"/>
+<use href="#road" stroke="#fff" stroke-width="23"/><use href="#road" stroke="#ffe199" stroke-width="13"/>
+<path d="M12 95L85 59L118 132M421 420L452 372L568 440" stroke="#ffffffac" stroke-width="6" fill="none"/>
+</svg>

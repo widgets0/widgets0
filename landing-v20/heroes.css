@@ -1,0 +1,150 @@
+.first12{padding:clamp(54px,5.4vw,85px) 0 62px;text-align:center;isolation:isolate}
+.first12 h1{font-size:clamp(43px,4.65vw,76px);font-weight:560;letter-spacing:-.064em;line-height:1.04}
+.first12 p{max-width:620px;margin:20px auto 26px;color:#bababa;font-size:clamp(17px,1.3vw,20px);line-height:1.53;text-wrap:balance}
+.first12 .primary{padding:13px 20px;font-size:16px;border-radius:10px}
+.fan,.surface,.stream,.deck12{position:relative;container-type:inline-size;margin:48px auto 0}
+.fan{max-width:950px;aspect-ratio:3.1}
+.fan button{position:absolute;width:33%;height:94%;top:3%;left:33.5%;display:flex;flex-direction:column;border-radius:2cqw;box-shadow:0 12px 40px #0005;font-size:2cqw;overflow:hidden;transition:scale .3s}
+.fan button:hover{scale:1.045;z-index:4}
+.fan .calcCard{transform:translate(-94%,4%) rotate(-7deg);color:#29263c;background:linear-gradient(150deg,#fff,#dfddff);padding:4cqw 3.4cqw;justify-content:center;align-items:stretch;text-align:left;gap:2.2cqw}
+.calcCard b{font-size:2.9cqw;letter-spacing:-.05em}
+.calcCard span{display:flex;justify-content:space-between}
+.calcCard strong,.calcCard div{color:#5943dd}
+.calcCard i{height:.55cqw;border-radius:2cqw;background:linear-gradient(90deg,#5943dd 43%,#c7c6de 43%);position:relative}
+.calcCard i:after{content:'';position:absolute;left:40%;top:-.68cqw;width:1.9cqw;height:1.9cqw;border-radius:50%;background:#5943dd}
+.calcCard div{font-size:4cqw;font-weight:650;letter-spacing:-.055em}
+.fan .lookCard{transform:translate(94%,4%) rotate(7deg);color:white;background:linear-gradient(transparent 40%,#0009),url(top-impuls-goluboy.webp) center 23%/cover;justify-content:end;padding-bottom:2.6cqw;gap:1.4cqw}
+.lookCard b{font-size:2.65cqw;letter-spacing:-.04em}
+.lookCard span,.luckyCard b{background:#fff;color:#161616;padding:.95cqw 3.8cqw;border-radius:2.6cqw;font-size:1.65cqw;font-weight:600}
+.fan .lookCard.promoCard{background:#f8eaea;color:#1c1c1c;flex-direction:row;align-items:stretch;justify-content:flex-start;padding:0;gap:0;text-align:left}
+.promoCard img{width:46%;height:100%;object-fit:cover;object-position:center 18%}
+.promoCopy{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 2.2cqw;min-width:0}
+.promoCopy small{font-size:1.5cqw;line-height:1.25;color:#3a2a2a}
+.promoCopy strong{font-size:5.9cqw;line-height:1;color:#b11f33;letter-spacing:-.05em;margin:1.2cqw 0}
+.promoCopy em{margin-top:2.4cqw;background:#1c1c1c;color:#fff;border-radius:1.4cqw;padding:1.2cqw .6cqw;text-align:center;font-size:1.35cqw;font-style:normal;font-weight:600;white-space:nowrap}
+.fan .luckyCard{z-index:2;background:repeating-conic-gradient(from 6deg at 50% 40%,#392f29 0deg 15deg,#2c241f 15deg 30deg);box-shadow:0 18px 48px #0006,inset 0 0 0 1px #ffffff20;gap:.45cqw;justify-content:center}
+.luckyCard b{background:#f0d7b6}
+.luckyCard canvas{width:67%}
+.luckyCard i{position:absolute;font-style:normal;color:#fff4d2;top:1%;font-size:2.8cqw;text-shadow:0 2px 6px black}
+.surface{max-width:1000px;aspect-ratio:2.52;background:radial-gradient(#ffffff26 1px,transparent 1px) 0 0/19px 19px,radial-gradient(ellipse at 50% 100%,#6a5077,#2a2230 65%,#1d1b20);border-radius:2cqw;overflow:hidden;text-align:left}
+.miniSite{position:absolute;top:9%;left:14%;width:72%;background:#f5eee4;box-shadow:0 2cqw 6cqw #0006;color:#24221e;border-radius:1.15cqw;overflow:hidden}
+.miniNav{font-size:1.15cqw;padding:1cqw 1.5cqw;color:#a89c8c;border-bottom:1px solid #2222}
+.miniNav span{position:absolute;left:44%;color:#564c42}
+.canvas12{display:grid;grid-template-columns:1fr 1fr}
+.type12a{padding:2.6cqw 3cqw;font-size:2.1cqw;font-weight:600}
+.type12a i{display:block;font:4.2cqw/.98 Georgia,serif;letter-spacing:-.055em;margin:3cqw 0}
+.type12a small{font-size:1.35cqw}
+.still{background:url(../demo/widgets/assets/candle-tinder-3.jpg) center/cover}
+.designBox{position:absolute;left:56%;top:25%;background:#fcf9f4;text-align:center;padding:2cqw 2.8cqw;color:#251811;outline:2px solid #a87bef;box-shadow:0 15px 34px #0004}
+.designBox small{color:#856245;font-size:1.35cqw}
+.designBox b{display:block;font:2.55cqw/1 Georgia;letter-spacing:-.03em;margin:1.4cqw 0}
+.designBox span{display:block;font-size:1.28cqw;padding:1cqw 2cqw;color:white;background:#382821;border-radius:4cqw}
+.designBox i{position:absolute;width:.85cqw;height:.85cqw;background:white;border:1px solid #9355e6;left:-.5cqw;top:-.5cqw}
+.designBox i:nth-child(even){left:auto;right:-.5cqw}
+.designBox i:nth-last-child(-n+2){top:auto;bottom:-.5cqw}
+.pointer12{width:3.4cqw;position:absolute;left:74%;top:63%;filter:drop-shadow(0 3px 4px #0006)}
+.notice12{display:flex;align-items:center;text-align:left;background:white;color:#1c1e20;box-shadow:0 12px 30px #0003;gap:1.2cqw;padding:1.6cqw;border-radius:1.7cqw;font-size:1.64cqw;line-height:1.4;letter-spacing:-.03em}
+.notice12 svg{width:4.4cqw;flex-shrink:0}
+.notice12 small{display:block;font-size:.9em;color:#525359}
+.notice12 i{background:#dff8e9;color:#226044;border-radius:50%;margin-left:auto;font-style:normal;text-align:center;width:2.5cqw}
+.surface .notice12{position:absolute;right:4%;bottom:6%;width:29%}
+.stream{display:flex;align-items:center;justify-content:center;max-width:1080px;min-height:290px;margin-top:30px}
+.client12{display:flex;align-items:center;background:#292929;padding:1.3cqw;border-radius:2cqw 2cqw 2cqw .4cqw;gap:1cqw;width:27%;text-align:left;font-size:1.76cqw}
+.client12 span{background:#efd5c0;color:#7a422a;border-radius:50%;flex:none;width:4cqw;line-height:4cqw;text-align:center}
+.wire{width:10%;height:1px;background:repeating-linear-gradient(90deg,#888 0 4px,transparent 4px 9px);position:relative}
+.wire:before{content:'';position:absolute;left:100%;top:-4px;width:9px;height:9px;border-radius:100%;background:#bdffdb;box-shadow:0 0 24px 6px #8affc3b0;opacity:0}
+.discount{position:relative;width:24%;background:#cff3da;color:#15462f;border-radius:1.6cqw;padding:2.3cqw 0;box-shadow:0 0 100px #71ffb420}
+.discount b{display:block;font-size:6.4cqw;line-height:1.3;letter-spacing:-.07em}
+.discount small{font-size:1.65cqw}
+.discount span{display:inline-block;background:#163f2e;color:white;font-size:1.45cqw;padding:.85cqw 1.6cqw;border-radius:2cqw}
+.discount:before,.discount:after{content:'';position:absolute;top:48%;left:-1cqw;background:#111;width:2cqw;height:2cqw;border-radius:50%}
+.discount:after{left:auto;right:-1cqw}
+.stream .notice12{width:29%}
+.kindd{display:grid;grid-template-columns:52% 48%;align-items:center;text-align:left;padding-block:clamp(68px,8vw,130px)}
+.kindd h1 span{display:block}
+.kindd p{margin-left:0;max-width:480px;text-wrap:pretty}
+.deck12{width:100%;aspect-ratio:1.15;margin:0}
+.fashion{position:absolute;top:1%;width:54%;height:87%;border-radius:4cqw;background-position:center 25%;background-size:cover;box-shadow:0 1cqw 4cqw #0004;display:flex;justify-content:space-between;align-items:end;padding:4cqw;text-shadow:0 2px 7px #0008;font-size:3.3cqw;line-height:7cqw}
+.fashion span{width:7cqw;height:7cqw;background:white;color:#222;border-radius:50%;text-shadow:none;text-align:center}
+.blue12{left:6%;transform:rotate(-10deg);background-image:linear-gradient(transparent 60%,#0009),url(top-impuls-goluboy.webp)}
+.red12{left:38%;transform:rotate(9deg);background-image:linear-gradient(transparent 60%,#0008),url(top-soft-red.webp)}
+.green12{left:23%;background-image:url(top-spotlight-green.webp);opacity:0}
+.deck12 .notice12{position:absolute;width:65%;left:18%;bottom:0;padding:2.6cqw;gap:2cqw;font-size:3.3cqw;border-radius:3cqw}
+.deck12 .notice12 svg{width:8cqw}.deck12 .notice12 i{width:4.5cqw}
+@media screen{
+.play12 .calcCard,.play12 .lookCard{animation:deal .95s .2s cubic-bezier(.2,.8,.2,1.1) backwards}
+.play12 .luckyCard{animation:pop12 .68s backwards}
+.play12 .luckyCard canvas{animation:spin12 3.1s .75s cubic-bezier(.16,.56,.14,1) backwards}
+.play12 .miniSite{animation:rise12 .75s backwards}
+.play12 .designBox,.play12 .pointer12{animation:place12 1.75s .25s cubic-bezier(.4,0,.2,1) backwards}
+.play12 .surface .notice12{animation:rise12 .58s 2.15s backwards}
+.play12 .client12{animation:rise12 .55s backwards}
+.play12 .wire:before{animation:pulse12 .8s .4s}
+.play12 .discount{animation:pop12 .7s 1s backwards}
+.play12 .wire.two:before{animation-delay:2s}
+.play12 .stream .notice12{animation:rise12 .65s 2.6s backwards}
+.play12 .blue12{animation:pick12 1.1s 1s backwards}
+.play12 .red12{animation:pick12 1.1s 1.7s backwards}
+.play12 .green12{animation:skip12 1.5s both}
+.play12 .deck12 .notice12{animation:rise12 .6s 2.8s backwards}
+}
+@keyframes rise12{from{opacity:0;translate:0 32px;filter:blur(8px)}}
+@keyframes deal{from{transform:translate(0,0) rotate(0)}}
+@keyframes spin12{from{transform:rotate(-1080deg)}}
+@keyframes pop12{0%{scale:.68;opacity:0}70%{scale:1.05}}
+@keyframes place12{0%{translate:-38cqw -6cqw;opacity:0}35%{translate:-29cqw -3cqw;opacity:1}85%{translate:0 0}94%{scale:.96}}
+@keyframes pulse12{0%{left:0;opacity:0}20%,80%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes pick12{from{left:23%;transform:rotate(0)}}
+@keyframes skip12{0%{opacity:0;translate:0 10%}30%,65%{opacity:1;translate:0 0}100%{opacity:0;translate:-36% -8%;rotate:-18deg}}
+@media(max-width:800px){
+.first12{padding:44px 0}
+.first12 h1{font-size:clamp(31px,9vw,54px)}
+.first12 h1 span{display:block}
+.first12 p{font-size:16px;margin:18px auto 24px;max-width:450px}
+.kindd{display:block;text-align:center}
+.deck12{margin:40px auto 0;max-width:420px}
+.fan,.surface{margin-top:42px}
+.stream{min-height:210px}
+}
+@media(max-width:600px){
+.fan{aspect-ratio:1.75;margin-block:38px 10px}
+.fan button{width:53%;left:23.5%;border-radius:4cqw}
+.fan .calcCard{transform:translate(-45%,5%) rotate(-7deg);align-items:start;padding-left:3cqw;font-size:3.2cqw;gap:4cqw}
+.calcCard i{width:70%}.calcCard b{font-size:4cqw}.calcCard div{font-size:5.6cqw}
+.fan .lookCard{transform:translate(45%,5%) rotate(7deg);align-items:end;padding:4cqw}
+.promoCard img{width:40%}
+.promoCopy{padding:0 3.5cqw 0 0;align-items:flex-end;text-align:right}
+.promoCopy small{font-size:2.1cqw}
+.promoCopy strong{font-size:6.3cqw;margin:1.5cqw 0}
+.promoCopy em{margin-top:2.5cqw;padding:1.8cqw 1.3cqw;font-size:2cqw;border-radius:2cqw}
+.lookCard b{display:none}.lookCard span{font-size:3cqw;width:10cqw;overflow:hidden;padding:1cqw;white-space:nowrap;justify-content:center;display:block;text-indent:1.8cqw}
+.luckyCard b{font-size:3.2cqw;padding:1.8cqw 4cqw}.fan .luckyCard{gap:2cqw}.luckyCard i{font-size:5cqw;top:3%}
+.surface{aspect-ratio:1.33;border-radius:4cqw}
+.miniSite{left:5%;top:9%;width:90%}.miniNav{font-size:2cqw;padding:2cqw}
+.type12a{padding:5cqw 3cqw;font-size:4cqw}.type12a i{font-size:5cqw;margin:6cqw 0}.type12a small{font-size:2.6cqw}
+.designBox{left:52%;top:24%;padding:3cqw}.designBox b{font-size:4.5cqw;margin:2.4cqw 0}.designBox small,.designBox span{font-size:2.6cqw}
+.surface .notice12{width:55%;bottom:5%;padding:2.7cqw;font-size:3.25cqw;gap:2cqw;border-radius:3cqw}
+.pointer12{width:6cqw;left:79%;top:57%}
+.notice12 svg{width:8cqw}.notice12 i{width:5cqw}
+.stream{flex-direction:column;margin-top:30px}
+.client12,.stream .notice12{width:78%;padding:3cqw;font-size:4cqw;gap:3cqw;border-radius:3.5cqw}
+.client12 span{width:9cqw;line-height:9cqw}
+.wire{width:1px;height:7cqw;background:repeating-linear-gradient(#888 0 4px,transparent 4px 9px)}
+.play12 .wire:before{animation-name:pulseDown}
+.discount{width:59%;padding:3cqw;border-radius:3cqw}
+.discount b{font-size:10cqw}.discount small{font-size:3.7cqw}.discount span{font-size:3.3cqw;padding:1.5cqw 4cqw;border-radius:5cqw}
+}
+@keyframes pulseDown{0%{top:0;opacity:0}20%,80%{opacity:1}100%{top:100%;opacity:0}}
+.discount small{color:#235440}
+.miniNav span{color:#504438}
+.fashion{padding-bottom:7cqw}
+@media(max-width:600px){
+.fan .calcCard{font-size:3.4cqw;padding-left:4cqw;gap:3.3cqw}
+.calcCard b,.calcCard span,.calcCard strong{display:block;width:17cqw;line-height:1.18}
+.calcCard b{font-size:3.65cqw}
+.calcCard strong{margin-top:1cqw}
+.calcCard div{font-size:4.15cqw;white-space:nowrap}
+.lookCard span{font-size:0;text-indent:0;text-align:center}
+.lookCard span:after{content:"♥";font-size:4cqw}
+.fashion{padding-bottom:8cqw}
+}

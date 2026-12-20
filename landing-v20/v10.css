@@ -1,0 +1,65 @@
+#film{grid-template-columns:38% 58%;gap:4%}
+#problemMedia{margin:0}
+#problemMedia figcaption{font-size:14px;color:#aaa;margin:12px 0 0}
+#film .promise{color:white}
+.liveFrame{border-radius:16px;background:#242424;overflow:hidden}
+.liveFrame>div{display:flex;justify-content:space-between;padding:15px 20px;align-items:center;color:#ddd}
+.liveFrame iframe{display:block;width:100%;height:545px;border:0;background:#f8f8fa}
+#story .outcome{font-size:17px;border-top:1px solid #333;padding:16px 0}
+#story .primary{margin-top:14px;padding:13px 20px}
+@media(max-width:800px){#film{grid-template-columns:1fr;gap:22px}#story .pitch{display:block}.liveFrame iframe{height:510px}.liveFrame>div{font-size:13px;padding:12px}.liveFrame{width:100%}}
+#channels .scene{color:#181922;background-color:#ded5c7}
+#channels .scene:hover{filter:brightness(.96)}
+#channels .scene>span{transform:none}
+.scene.paper{background-image:url(print.png);background-repeat:no-repeat;background-size:200% 200%}
+.paper .tag{position:absolute;text-align:center;align-items:center;font:bold 3.65cqw/1.1 Georgia;color:#372512;gap:1.5cqw;justify-content:center;mix-blend-mode:multiply}
+.tag img{width:24cqw;padding:1.5cqw;background:white;image-rendering:pixelated}
+.tag small{font:500 2.85cqw Inter}
+.parcel10{background-position:0 0}
+.parcel10 .tag{top:33.5%;left:33%;width:38%;height:39%}
+.card10{background-position:100% 0}
+#channels .card10 .tag{top:27%;left:13%;width:70%;height:45%;padding-right:26%;transform:rotate(-6.3deg);font:500 3.3cqw Inter}
+.card10 .tag b{font:italic 10cqw Georgia}
+.card10 img{position:absolute;right:4%}
+.stand10{background-position:0 100%}
+.stand10 .tag{top:12%;left:28%;height:67%;width:45%;font-size:5.2cqw}
+.stand10 img,.menu10 img{width:30cqw}
+.menu10{background-position:100% 100%}
+.menu10 .tag{top:22%;left:52%;height:60%;width:44%;font-size:4.7cqw}
+.web{background:linear-gradient(130deg,#accbb9,#f2eddb)}
+.win,.feed,.letter,.phoneMock{background:white;border-radius:3cqw;width:81%;overflow:hidden;box-shadow:0 4cqw 10cqw #141c292b;font-size:3.55cqw;line-height:1.27}
+.win{background:#fffcf5;color:#16483a;gap:3cqw;padding:5cqw}
+.win small{background:#e5e9e3;padding:2.5cqw;margin:-5cqw -5cqw 0;color:#586660}
+.win strong{font:6cqw/1.05 Georgia;background:linear-gradient(90deg,#fffcf5,#fffcf578),url(poster.jpg) center/cover;padding:5cqw 2cqw}
+.win i{height:1.3cqw;background:linear-gradient(90deg,#215d47 35%,#ddd 35%)}
+.win b{font-size:5cqw}
+.win em{background:#16483a}
+.tg{background:linear-gradient(135deg,#82b9e1,#e0eff5)}
+.chat{background:linear-gradient(145deg,#bfe2ca,#8db2a4)}
+.phoneMock{width:63%;background:#c2dbe6;border:1.5cqw solid #161819;border-radius:7cqw;position:absolute;top:6%;padding-bottom:9cqw}
+.phoneMock>small,.phoneMock>b{background:white;text-align:center;font-size:3.1cqw;padding:1.8cqw}
+.phoneMock>b{font-size:3.55cqw}
+.phoneMock>span{background:white;margin:3cqw 3cqw 0;padding:2.4cqw;border-radius:3cqw}
+.phoneMock small{display:block;font-size:2.75cqw;color:#55606a}
+.phoneMock em{margin:1cqw 3cqw;background:#247bb5}
+.duo{display:flex;gap:1%;overflow:hidden;border-radius:2cqw}
+.duo img{width:49.5%;height:28cqw;object-fit:cover;object-position:center 25%}
+.postBody strong,.postBody small{display:block;margin:1.5cqw 0}
+.chat .phoneMock{background:radial-gradient(#58785c29 1px,transparent 1px) 0 0/3cqw 3cqw,#daeadd}
+.chat .phoneMock>span{width:78%;margin:4cqw 2cqw 0}
+.chat .phoneMock>span:first-of-type{background:#b4ed9e;align-self:end}
+.chat .phoneMock>span small{text-align:right}
+.chat .phoneMock>small:last-child{margin-top:4cqw;border-radius:6cqw}
+.chat em{background:#207660}
+.ad{background:linear-gradient(125deg,#d9c2ad,#9a735c)}
+.feed,.letter{width:74%;padding:3cqw;gap:2cqw}
+.author{padding-left:12cqw;position:relative;font-weight:600}
+.author:before{content:"";position:absolute;left:0;top:0;width:10cqw;height:10cqw;background:url(../demo/widgets/assets/candle-tinder-1.jpg) center/cover;border-radius:50%}
+.author small,.feed small,.letter small{display:block;font-weight:400;color:#707580;font-size:3cqw}
+.creative{background:linear-gradient(transparent,#170c03ca),url(../demo/widgets/assets/candle-tinder-3.jpg) center/cover;color:#fff4df;display:flex;align-items:end;height:40cqw;font:5.5cqw/1.08 Georgia;padding:3cqw;border-radius:2cqw}
+.feed em{background:#eaf1fa;color:#2464a2}
+.mail{background:linear-gradient(140deg,#d6c9eb,#aaa6cf)}
+.letter{padding:4cqw;gap:2.6cqw}
+.letter strong{font-size:4.4cqw}
+.gift{background:radial-gradient(circle,#ffe7a7,#b1732f);height:17cqw;display:grid;place-items:center;font-size:12cqw;color:#fff8df;border-radius:1cqw}
+.letter em{background:#35261a}

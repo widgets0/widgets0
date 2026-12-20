@@ -1,0 +1,47 @@
+.intro{display:grid;grid-template-columns:52% 44%;align-items:center;gap:4%;padding:clamp(70px,8vw,130px) 0}
+.intro h1{font-size:clamp(38px,4.6vw,75px);font-weight:560;letter-spacing:-.065em;line-height:1.04;margin:0}
+.intro p{font-size:clamp(17px,1.35vw,21px);line-height:1.5;color:#bbb;max-width:490px;margin:24px 0 30px}
+.intro .primary{padding:14px 21px;font-size:16px}
+.opening{position:relative;container-type:inline-size;aspect-ratio:1.2;background:radial-gradient(ellipse,#34423c65,transparent 71%)}
+.lesson,.alertDemo{position:absolute;box-shadow:0 12px 45px #0004}
+.lesson{background:#fcf7ed;color:#2a221c;left:8%;top:3%;width:68%;padding:2.5cqw;border-radius:4cqw;transform:rotate(-5deg)}
+.photo{background:url(../demo/widgets/assets/candle-tinder-3.jpg) center 46%/cover;height:36cqw;border-radius:2.4cqw}
+.lesson strong{display:block;font:normal 5.2cqw Georgia;margin:3cqw 0;text-align:center;letter-spacing:-.05em}
+.lesson span{display:flex;align-items:center;justify-content:space-between;font-size:3.1cqw;padding:2.2cqw 4cqw;background:#2c2421;color:white;border-radius:2cqw}
+.alertDemo{border-radius:3cqw;bottom:1%;right:2%;display:flex;align-items:center;gap:2.5cqw;background:#fff;color:#161719;padding:3cqw;width:57%;font-size:3cqw}
+.alertDemo svg{width:8cqw}.alertDemo b{display:block;font-size:3.3cqw}.alertDemo span{color:#555}.alertDemo i{font-style:normal;margin-left:auto;background:#dbf6e5;color:#126743;border-radius:100%;width:5cqw;text-align:center}
+.arrow{position:absolute;width:6cqw;left:52%;top:61%;filter:drop-shadow(0 3px 4px #0005)}
+@media(prefers-reduced-motion:no-preference){
+ .arrow{animation:move 2s both}
+ .alertDemo{animation:arrive .65s 1.55s cubic-bezier(.18,.8,.25,1.15) both}
+ .lesson span{animation:press .4s 1.25s}
+ .thread>div{animation:arrive .35s ease-out both}
+ .thread .ticket{animation-delay:.1s}.thread .incoming{animation-delay:.2s}.thread .reply{animation-delay:.3s}
+}
+@keyframes move{0%{opacity:0;transform:translate(240%,70%)}55%,75%{opacity:1;transform:none}65%{transform:scale(.8)}100%{opacity:0}}
+@keyframes press{50%{transform:scale(.96);background:#316550}}
+@keyframes arrive{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+#film h2{font-size:clamp(30px,2.7vw,46px);text-wrap:balance}
+#film ol{display:grid;gap:14px;margin:26px 0 0}
+#film li{padding-left:40px;font-size:16px;line-height:1.55}
+#film li:before{font-size:14px;top:2px;color:#d9bd98}
+#story{grid-template-columns:47% 47%;gap:6%}
+#story .ticket{display:flex;gap:16px;align-items:center}
+.thumbs{display:flex}.thumbs img{width:42px;height:53px;object-fit:cover;object-position:center 25%;border-radius:7px}.thumbs img+img{margin-left:4px}
+#story .incoming strong{margin:0}
+@media(max-width:800px){
+ .intro{grid-template-columns:100%;gap:34px;padding:46px 0;text-align:center}
+ .intro h1{font-size:clamp(32px,9vw,54px)}
+ .intro p{font-size:16px;margin:18px auto 22px;text-wrap:pretty}
+ .opening{width:min(100%,390px);margin:auto}
+ #story{grid-template-columns:minmax(0,1fr);gap:22px}
+ #story .pitch{display:contents}
+ #story .thread{grid-row:3}
+ #story .ticket{padding-inline:13px;gap:9px}
+ .thumbs img{width:31px;height:42px}
+ #story .ticket strong{font-size:16px}
+}
+#story .thread .incoming{background:#fafafa;color:#252633;margin:0;padding:14px 18px}
+#film li{margin:0}
+#film ol{gap:20px}
+@media(min-width:801px){.intro{text-align:left}.intro p{margin-left:0}}

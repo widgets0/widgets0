@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob: 'unsafe-inline' 'unsafe-eval'; form-action 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<link rel="stylesheet" href="../vendor/fonts.css">
+<script src="../vendor/demo.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Квиз: с чего начать в свечеварении</title>
+  <script src="../vendor/tailwind.js"></script>
+  <script src="../vendor/lucide.js"></script>
+  <style>
+    
+
+    * {
+      box-sizing: border-box;
+      letter-spacing: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f5f5f7;
+      margin: 0;
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #1d1d1f;
+    }
+
+    .hidden-step {
+      display: none !important;
+    }
+
+    .option-selected {
+      border-color: #0071e3 !important;
+      background-color: #eff6ff !important;
+      transform: scale(0.98);
+      box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1);
+    }
+
+    .option-selected .check-icon {
+      display: block !important;
+    }
+
+    .option-selected .option-text {
+      color: #0071e3 !important;
+    }
+
+    .option-selected svg {
+      transform: scale(1.08);
+    }
+
+    .progress-bar-inner {
+      transition: width 0.45s ease-in-out;
+    }
+
+    .candle-quiz-success-toast {
+      animation: candleQuizPop .28s ease both;
+    }
+
+    @keyframes candleQuizPop {
+      from { opacity: 0; transform: translateY(10px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: .75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Начало кода виджета Квиз "С чего начать в свечеварении" -->
+<div id="quiz-widget" class="w-full max-w-4xl mx-auto bg-white/85 backdrop-blur-xl rounded-[2rem] sm:rounded-[2.5rem] shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] border border-white/60 overflow-hidden relative h-[calc(100dvh-1.5rem)] sm:h-[700px] md:h-[700px] flex flex-col">
+  <div class="absolute top-4 left-4 sm:top-8 sm:left-8 z-50 flex items-center gap-2.5 pointer-events-none">
+    <div class="bg-[#0071e3] p-1.5 sm:p-2 rounded-xl shadow-sm">
+      <i data-lucide="flame-kindling" class="w-4 h-4 sm:w-5 sm:h-5 text-white"></i>
+    </div>
+    <span class="font-bold text-[#1d1d1f] tracking-tight text-base sm:text-xl">Дневник свечника</span>
+  </div>
+
+  <button id="btn-close" class="absolute top-4 right-4 sm:top-8 sm:right-8 p-2 sm:p-2.5 text-gray-400 hover:text-gray-800 bg-gray-50 hover:bg-gray-100 rounded-full transition-colors z-50 outline-none focus:ring-2 focus:ring-gray-200" aria-label="Закрыть">
+    <i data-lucide="x" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+  </button>
+
+  <div id="progress-bar-container" class="absolute top-0 left-0 w-full h-1.5 bg-gray-100 z-50 hidden-step">
+    <div id="progress-bar" class="progress-bar-inner h-full bg-[#0071e3]" style="width: 0%"></div>
+  </div>
+
+  <div class="flex-1 flex flex-col relative overflow-hidden p-4 pt-14 sm:p-8 sm:pt-20 md:p-10 md:pt-24">
+
+    <div id="step-start" class="step-container flex-1 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-14 w-full max-w-5xl mx-auto">
+      <div class="flex-1 flex flex-col items-center lg:items-start text-center lg:text-left justify-center lg:justify-start">
+        <h1 class="text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-[#1d1d1f] mb-3 sm:mb-5 leading-[1.08]">
+          С чего начать в свечеварении?
+        </h1>
+        <p class="text-base sm:text-xl text-[#86868b] mb-6 sm:mb-9 leading-relaxed max-w-lg">
+          Ответь на 4 вопроса — подберём формат, который подойдёт именно тебе, и дадим бонус на старт.
+        </p>
+        <button id="btn-start" class="bg-[#1d1d1f] hover:bg-black text-white px-6 py-3 sm:px-8 sm:py-4 rounded-full font-semibold text-base sm:text-lg flex items-center gap-2 transition-transform hover:scale-105 active:scale-95 shadow-xl shadow-black/10">
+          Пройти за 1 минуту
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </button>
+
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-3 mt-6 sm:mt-9">
+          <div class="flex items-center gap-1.5 sm:gap-2 bg-gray-100 text-[#1d1d1f] px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold">
+            <i data-lucide="gift" class="w-3 h-3 sm:w-4 sm:h-4"></i>
+            Бонус на старт
+          </div>
+          <div class="flex items-center gap-1.5 sm:gap-2 bg-gray-100 text-[#1d1d1f] px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold">
+            <i data-lucide="sparkles" class="w-3 h-3 sm:w-4 sm:h-4"></i>
+            Персональная рекомендация
+          </div>
+        </div>
+      </div>
+
+      <div class="flex-1 w-full min-h-[180px] sm:min-h-0 sm:h-[300px] lg:h-[430px] relative rounded-3xl sm:rounded-[2.25rem] overflow-hidden shadow-2xl shrink-0 border border-gray-100/50">
+        <video class="w-full h-full object-cover" autoplay muted loop playsinline preload="metadata" aria-label="Горящая свеча">
+          <source src="assets/candle-flame-loop.mp4" type="video/mp4">
+        </video>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+        <div class="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 text-white text-left">
+          <div class="font-semibold text-white/95 flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-sm backdrop-blur-md bg-white/20 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full w-fit border border-white/20">
+            <i data-lucide="sparkles" class="w-3 h-3 sm:w-4 sm:h-4"></i>
+            Тёплый старт без хаоса
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="step-quiz" class="step-container flex-1 flex flex-col h-full w-full hidden-step">
+      <div class="mb-5 sm:mb-8 flex flex-col gap-4 sm:gap-5">
+        <div class="flex flex-row items-center justify-between gap-3">
+          <span id="quiz-step-text" class="text-sm font-semibold text-[#86868b] uppercase tracking-wider">
+            Шаг 1 из 4
+          </span>
+          <div class="bg-gradient-to-r from-yellow-100 to-yellow-50 border border-yellow-200 text-yellow-800 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full flex items-center gap-2 shadow-sm shrink-0">
+            <i data-lucide="gift" class="w-4 h-4 sm:w-5 sm:h-5 text-yellow-600"></i>
+            <div id="quiz-bonus-text" class="font-bold text-xs sm:text-base leading-none">Бонус ждёт</div>
+          </div>
+        </div>
+
+        <div class="flex-1 max-w-3xl">
+          <h2 id="quiz-title" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1d1d1f] tracking-tight leading-[1.16]">
+            Заголовок вопроса
+          </h2>
+          <p id="quiz-subtitle" class="text-sm sm:text-lg text-[#86868b] mt-2 sm:mt-3">Выбери вариант, который ближе всего к тебе</p>
+        </div>
+      </div>
+
+      <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 flex-1 content-start overflow-y-auto pb-4 pr-1">
+      </div>
+
+      <div class="mt-auto pt-4 sm:pt-6 border-t border-gray-100 flex items-center justify-between shrink-0">
+        <button id="btn-back" class="p-2 sm:p-3 text-[#86868b] hover:text-[#1d1d1f] hover:bg-gray-100 rounded-full transition-colors flex items-center gap-1 sm:gap-2 outline-none focus:ring-2 focus:ring-gray-200">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
+          <span class="hidden sm:inline font-medium">Назад</span>
+        </button>
+        <button id="btn-next" disabled class="px-6 py-2.5 sm:px-8 sm:py-3 rounded-full font-medium text-sm sm:text-base flex items-center gap-2 transition-all outline-none focus:ring-4 focus:ring-gray-200 bg-gray-100 text-gray-400 cursor-not-allowed">
+          Далее
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="step-lead" class="step-container flex-1 flex flex-col items-center justify-center max-w-2xl mx-auto w-full hidden-step overflow-y-auto py-2">
+      <div class="text-center mb-4 sm:mb-5">
+        <div id="result-segment" class="inline-flex items-center gap-2 bg-blue-50 text-[#0071e3] px-4 py-2 rounded-full font-semibold text-sm mb-5">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          Анализ завершён
+        </div>
+          <h2 id="result-title" class="text-2xl sm:text-[1.7rem] font-extrabold text-[#1d1d1f] tracking-tight mb-2.5 leading-tight">
+          Тебе подойдёт формат
+        </h2>
+        <p id="result-text" class="text-[#86868b] text-base sm:text-[1.05rem] leading-relaxed max-w-xl mx-auto">
+          Рекомендация появится здесь.
+        </p>
+        <div id="result-bonus" class="mt-3 rounded-2xl bg-gray-50 px-4 py-3 text-sm sm:text-base text-[#1d1d1f] font-semibold leading-relaxed">
+          Оставь контакт — пришлём бонус.
+        </div>
+      </div>
+
+      <form id="lead-form" class="w-full max-w-md space-y-3">
+        <div>
+          <input type="text" id="input-name" required placeholder="Имя" autocomplete="name" class="w-full px-5 sm:px-6 py-3.5 sm:py-4 rounded-2xl bg-gray-50 border-2 border-transparent focus:bg-white focus:border-[#0071e3] focus:ring-4 focus:ring-[#0071e3]/10 text-base sm:text-lg transition-all outline-none text-[#1d1d1f] placeholder:text-gray-400" />
+        </div>
+        <div>
+          <input type="text" id="input-contact" required placeholder="Telegram или телефон" autocomplete="tel" class="w-full px-5 sm:px-6 py-3.5 sm:py-4 rounded-2xl bg-gray-50 border-2 border-transparent focus:bg-white focus:border-[#0071e3] focus:ring-4 focus:ring-[#0071e3]/10 text-base sm:text-lg transition-all outline-none text-[#1d1d1f] placeholder:text-gray-400" />
+        </div>
+        <label class="flex items-start gap-3 text-sm text-[#86868b] font-medium leading-snug">
+          <input id="input-consent" type="checkbox" required class="mt-0.5 w-5 h-5 rounded accent-[#0071e3] shrink-0">
+          <span>Согласен(на) на обработку персональных данных</span>
+        </label>
+        <p id="lead-error" class="hidden text-sm text-red-600 font-semibold text-center"></p>
+        <button id="btn-submit" type="submit" class="w-full bg-[#0071e3] hover:bg-[#0077ED] text-white px-8 py-4 rounded-2xl font-semibold text-base sm:text-lg mt-2 transition-transform hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-blue-500/20">
+          Получить рекомендацию и бонус
+        </button>
+      </form>
+    </div>
+
+    <div id="step-success" class="step-container flex-1 flex flex-col items-center justify-center text-center hidden-step">
+      <div class="candle-quiz-success-toast max-w-md mx-auto">
+        <div class="w-20 h-20 sm:w-24 sm:h-24 bg-green-50 rounded-full flex items-center justify-center mb-7 mx-auto">
+          <i data-lucide="check" class="w-10 h-10 sm:w-12 sm:h-12 text-green-500"></i>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#1d1d1f] tracking-tight mb-4">
+          Готово! Уже летит к тебе ✨
+        </h2>
+        <p class="text-[#86868b] text-base sm:text-lg max-w-sm mx-auto">
+          Скоро напишем в Telegram с твоей рекомендацией и бонусом. До встречи в Дневнике свечника!
+        </p>
+        <button id="btn-restart" type="button" class="mt-8 bg-gray-100 hover:bg-gray-200 text-[#1d1d1f] px-6 py-3 rounded-full font-semibold transition-colors">
+          Пройти ещё раз
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const LEAD_CONFIG = {
+    webhookUrl: '',
+    webhookSecret: '',
+    widget: 'Квиз "С чего начать в свечеварении"',
+    source: 'candles-quiz'
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('webhookUrl')) LEAD_CONFIG.webhookUrl = params.get('webhookUrl');
+  if (params.get('webhookSecret')) LEAD_CONFIG.webhookSecret = params.get('webhookSecret');
+  if (params.get('source')) LEAD_CONFIG.source = params.get('source');
+  const pageUrl = params.get('pageUrl') || document.referrer || window.location.href.split('?')[0];
+
+  const questions = [
+    {
+      id: 'experience',
+      title: 'Делала ли ты свечи раньше?',
+      subtitle: 'Выбери вариант, который ближе всего к тебе',
+      options: [
+        { id: 'newbie', text: 'Никогда, только мечтаю попробовать', icon: 'sparkles', score: 'Н' },
+        { id: 'creative', text: 'Пробовала пару раз для себя', icon: 'heart', score: 'Т' },
+        { id: 'master', text: 'Уже делаю, хочу выйти на доход', icon: 'bar-chart-3', score: 'М' }
+      ]
+    },
+    {
+      id: 'goal',
+      title: 'Что тебе ближе?',
+      subtitle: 'Что хочется получить от обучения',
+      options: [
+        { id: 'soul', text: 'Хочу занятие для души и руками', icon: 'heart-handshake', score: 'Т' },
+        { id: 'earn', text: 'Хочу с нуля освоить и начать зарабатывать', icon: 'sparkles', score: 'Н' },
+        { id: 'scale', text: 'Хочу масштабировать то, что уже делаю', icon: 'trending-up', score: 'М' }
+      ]
+    },
+    {
+      id: 'time',
+      title: 'Сколько времени готова уделять?',
+      subtitle: 'Так мы подберём комфортный темп',
+      options: [
+        { id: 'try', text: 'Пока просто попробовать, без обязательств', icon: 'leaf', score: 'Н' },
+        { id: 'weekly', text: 'Несколько часов в неделю в удовольствие', icon: 'clock-3', score: 'Т' },
+        { id: 'business', text: 'Готова вложиться серьёзно, это мой бизнес', icon: 'briefcase-business', score: 'М' }
+      ]
+    },
+    {
+      id: 'priority',
+      title: 'Что для тебя важнее всего?',
+      subtitle: 'Выбери главный фокус на старте',
+      options: [
+        { id: 'first-result', text: 'Получить первый красивый результат', icon: 'star', score: 'Н' },
+        { id: 'calm', text: 'Творчество и спокойствие', icon: 'flower-2', score: 'Т' },
+        { id: 'sales', text: 'Стабильные продажи и клиенты', icon: 'users', score: 'М' }
+      ]
+    }
+  ];
+
+  const results = {
+    'Н': {
+      segment: 'Новичок',
+      title: 'Тебе подойдёт: Мастер-класс для новичка',
+      text: '',
+      bonus: 'Оставь контакт — пришлём скидку на мастер-класс и чек-лист «что нужно для первой свечи».'
+    },
+    'Т': {
+      segment: 'Творческий',
+      title: 'Тебе подойдёт: тариф БАЗА',
+      text: '',
+      bonus: 'Оставь контакт — пришлём подборку «5 видов свечей, с которых приятно начать» и персональную скидку.'
+    },
+    'М': {
+      segment: 'Мастер',
+      title: 'Тебе подойдёт: тариф ВИП',
+      text: '',
+      bonus: 'Оставь контакт — пришлём разбор «3 причины, почему свечи не продаются» и спецусловие на тариф.'
+    }
+  };
+
+  let currentQuestionIndex = 0;
+  let answers = {};
+  let selectedResultKey = 'Н';
+  let selectedResult = results[selectedResultKey];
+
+  const elWidget = document.getElementById('quiz-widget');
+  const elStepStart = document.getElementById('step-start');
+  const elStepQuiz = document.getElementById('step-quiz');
+  const elStepLead = document.getElementById('step-lead');
+  const elStepSuccess = document.getElementById('step-success');
+  const elProgressBarContainer = document.getElementById('progress-bar-container');
+  const elProgressBar = document.getElementById('progress-bar');
+  const btnStart = document.getElementById('btn-start');
+  const btnNext = document.getElementById('btn-next');
+  const btnBack = document.getElementById('btn-back');
+  const btnClose = document.getElementById('btn-close');
+  const btnRestart = document.getElementById('btn-restart');
+  const formLead = document.getElementById('lead-form');
+  const elQuizTitle = document.getElementById('quiz-title');
+  const elQuizSubtitle = document.getElementById('quiz-subtitle');
+  const elQuizStepText = document.getElementById('quiz-step-text');
+  const elQuizBonusText = document.getElementById('quiz-bonus-text');
+  const elQuizOptions = document.getElementById('quiz-options');
+  const elResultSegment = document.getElementById('result-segment');
+  const elResultTitle = document.getElementById('result-title');
+  const elResultText = document.getElementById('result-text');
+  const elResultBonus = document.getElementById('result-bonus');
+  const elInputName = document.getElementById('input-name');
+  const elInputContact = document.getElementById('input-contact');
+  const elInputConsent = document.getElementById('input-consent');
+  const elLeadError = document.getElementById('lead-error');
+  const btnSubmit = document.getElementById('btn-submit');
+
+  function createIconsSafe() {
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  }
+
+  function init() {
+    createIconsSafe();
+    btnStart.addEventListener('click', () => navigateTo('quiz'));
+    btnNext.addEventListener('click', handleNext);
+    btnBack.addEventListener('click', handleBack);
+    btnClose.addEventListener('click', () => { elWidget.style.display = 'none'; });
+    btnRestart.addEventListener('click', restartQuiz);
+    formLead.addEventListener('submit', handleSubmit);
+
+    if (params.get('preview') === 'question' || params.get('preview') === 'question1') {
+      currentQuestionIndex = 0;
+      answers = {};
+      navigateTo('quiz');
+    }
+  }
+
+  function navigateTo(newStep) {
+    [elStepStart, elStepQuiz, elStepLead, elStepSuccess].forEach(el => el.classList.add('hidden-step'));
+
+    const targetEl = {
+      start: elStepStart,
+      quiz: elStepQuiz,
+      lead: elStepLead,
+      success: elStepSuccess
+    }[newStep];
+
+    if (targetEl) targetEl.classList.remove('hidden-step');
+
+    if (newStep === 'quiz') {
+      elProgressBarContainer.classList.remove('hidden-step');
+      renderQuestion();
+    } else if (newStep === 'lead') {
+      elProgressBarContainer.classList.remove('hidden-step');
+      updateProgress(questions.length, questions.length + 1);
+      renderLead();
+    } else if (newStep === 'success') {
+      elProgressBarContainer.classList.remove('hidden-step');
+      updateProgress(questions.length + 1, questions.length + 1);
+    } else {
+      elProgressBarContainer.classList.add('hidden-step');
+      updateProgress(0, questions.length + 1);
+    }
+
+    createIconsSafe();
+  }
+
+  function renderQuestion() {
+    const q = questions[currentQuestionIndex];
+
+    elQuizTitle.textContent = q.title;
+    elQuizSubtitle.textContent = q.subtitle || 'Выбери вариант, который ближе всего к тебе';
+    elQuizStepText.textContent = `Шаг ${currentQuestionIndex + 1} из ${questions.length}`;
+    elQuizBonusText.textContent = currentQuestionIndex === questions.length - 1 ? 'Почти готово' : 'Бонус ждёт';
+    updateProgress(currentQuestionIndex + 1, questions.length + 1);
+
+    elQuizOptions.innerHTML = '';
+
+    q.options.forEach(opt => {
+      const isSelected = answers[q.id] && answers[q.id].id === opt.id;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `relative group flex flex-col items-center justify-center text-center p-4 sm:p-6 rounded-2xl sm:rounded-3xl border-2 transition-all duration-300 outline-none min-h-[92px] sm:min-h-[118px] ${isSelected ? 'option-selected' : 'border-transparent bg-gray-50 hover:bg-gray-100 hover:scale-[1.02]'}`;
+      btn.onclick = () => selectOption(opt);
+      btn.innerHTML = `
+        <div class="check-icon absolute top-3 right-3 sm:top-4 sm:right-4 text-[#0071e3] ${isSelected ? 'block' : 'hidden'}">
+          <i data-lucide="check-circle-2" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+        </div>
+        <div class="mb-2.5 sm:mb-3 transition-transform duration-300 group-hover:scale-110 shrink-0">
+          <i data-lucide="${opt.icon}" class="w-6 h-6 sm:w-8 sm:h-8 text-[#0071e3]"></i>
+        </div>
+        <span class="option-text text-sm sm:text-base font-semibold leading-tight px-1 ${isSelected ? 'text-[#0071e3]' : 'text-[#1d1d1f]'}">${opt.text}</span>
+      `;
+      elQuizOptions.appendChild(btn);
+    });
+
+    createIconsSafe();
+    updateNextButton();
+  }
+
+  function selectOption(option) {
+    const qId = questions[currentQuestionIndex].id;
+    answers[qId] = option;
+    renderQuestion();
+
+    setTimeout(() => {
+      handleNext();
+    }, 360);
+  }
+
+  function updateNextButton() {
+    const qId = questions[currentQuestionIndex].id;
+    const hasAnswer = !!answers[qId];
+    if (hasAnswer) {
+      btnNext.disabled = false;
+      btnNext.className = 'px-6 py-2.5 sm:px-8 sm:py-3 rounded-full font-semibold text-sm sm:text-base flex items-center gap-2 transition-all outline-none focus:ring-4 focus:ring-gray-200 bg-[#1d1d1f] text-white hover:bg-black hover:scale-105 active:scale-95 shadow-lg shadow-black/10';
+    } else {
+      btnNext.disabled = true;
+      btnNext.className = 'px-6 py-2.5 sm:px-8 sm:py-3 rounded-full font-semibold text-sm sm:text-base flex items-center gap-2 transition-all outline-none focus:ring-4 focus:ring-gray-200 bg-gray-100 text-gray-400 cursor-not-allowed';
+    }
+  }
+
+  function handleNext() {
+    const qId = questions[currentQuestionIndex].id;
+    if (!answers[qId]) return;
+
+    if (currentQuestionIndex < questions.length - 1) {
+      currentQuestionIndex += 1;
+      renderQuestion();
+    } else {
+      selectedResultKey = getResultKey();
+      selectedResult = results[selectedResultKey];
+      navigateTo('lead');
+    }
+  }
+
+  function handleBack() {
+    if (currentQuestionIndex > 0) {
+      currentQuestionIndex -= 1;
+      renderQuestion();
+    } else {
+      navigateTo('start');
+    }
+  }
+
+  function getResultKey() {
+    const counts = { 'Н': 0, 'Т': 0, 'М': 0 };
+    Object.values(answers).forEach(answer => {
+      if (answer && answer.score) counts[answer.score] += 1;
+    });
+    return ['Н', 'Т', 'М'].sort((a, b) => counts[b] - counts[a])[0];
+  }
+
+  function renderLead() {
+    elResultSegment.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4"></i> Результат: ${selectedResult.segment}`;
+    elResultTitle.textContent = selectedResult.title;
+    elResultText.textContent = selectedResult.text;
+    elResultText.classList.toggle('hidden', !selectedResult.text);
+    elResultBonus.textContent = selectedResult.bonus;
+    createIconsSafe();
+  }
+
+  function showError(message) {
+    elLeadError.textContent = message;
+    elLeadError.classList.remove('hidden');
+  }
+
+  function clearError() {
+    elLeadError.textContent = '';
+    elLeadError.classList.add('hidden');
+  }
+
+  function isPhoneLike(value) {
+    const trimmed = value.trim();
+    return /^[+\d\s()\-]+$/.test(trimmed) && trimmed.replace(/\D/g, '').length > 0;
+  }
+
+  function formatPhone(value) {
+    let digits = value.replace(/\D/g, '');
+    if (digits.startsWith('8')) digits = '7' + digits.slice(1);
+    if (!digits.startsWith('7')) digits = '7' + digits;
+    digits = digits.slice(0, 11);
+
+    let result = '+7';
+    if (digits.length > 1) result += ' (' + digits.slice(1, 4);
+    if (digits.length >= 4) result += ') ' + digits.slice(4, 7);
+    if (digits.length >= 7) result += '-' + digits.slice(7, 9);
+    if (digits.length >= 9) result += '-' + digits.slice(9, 11);
+    return result;
+  }
+
+  elInputContact.addEventListener('input', function () {
+    if (isPhoneLike(elInputContact.value)) {
+      elInputContact.value = formatPhone(elInputContact.value);
+    }
+  });
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    clearError();
+
+    const name = elInputName.value.trim();
+    const contact = elInputContact.value.trim();
+    const consent = elInputConsent.checked;
+
+    if (!name || !contact) {
+      showError('Укажи имя и Telegram или телефон.');
+      return;
+    }
+
+    if (isPhoneLike(contact) && contact.replace(/\D/g, '').length !== 11) {
+      showError('Введите телефон полностью: +7 (999) 999-99-99.');
+      return;
+    }
+
+    if (!consent) {
+      showError('Нужно согласие на обработку персональных данных.');
+      return;
+    }
+
+    const lead = {
+      widget: LEAD_CONFIG.widget,
+      source: LEAD_CONFIG.source,
+      name,
+      phone: contact,
+      contact,
+      'Результат квиза': selectedResult.segment,
+      'Рекомендация': selectedResult.title,
+      'Бонус': selectedResult.bonus,
+      'Ответы': questions.map(q => {
+        const answer = answers[q.id];
+        return `${q.title}: ${answer ? answer.text : '-'}${answer ? ' (' + answer.score + ')' : ''}`;
+      }).join('; '),
+      'Согласие на обработку персональных данных': 'Да',
+      page: pageUrl,
+      createdAt: new Date().toISOString()
+    };
+
+    btnSubmit.disabled = true;
+    btnSubmit.textContent = 'Отправляем...';
+
+    try {
+      const response = await simulateRequest();
+
+      if (!response.ok) throw new Error('Webhook error: ' + response.status);
+      navigateTo('success');
+    } catch (error) {
+      console.error(error);
+      showError('Не получилось отправить заявку. Попробуй ещё раз.');
+    } finally {
+      btnSubmit.disabled = false;
+      btnSubmit.textContent = 'Получить рекомендацию и бонус';
+    }
+  }
+
+  function restartQuiz() {
+    currentQuestionIndex = 0;
+    answers = {};
+    selectedResultKey = 'Н';
+    selectedResult = results[selectedResultKey];
+    formLead.reset();
+    elInputConsent.checked = false;
+    clearError();
+    navigateTo('start');
+  }
+
+  function updateProgress(current, total) {
+    const percentage = Math.max(0, Math.min(100, (current / total) * 100));
+    elProgressBar.style.width = `${percentage}%`;
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+</script>
+<!-- Конец кода виджета Квиз "С чего начать в свечеварении" -->
+</body>
+</html>

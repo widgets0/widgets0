@@ -1,0 +1,42 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Пример виджета · Olly</title>
+<link rel="stylesheet" href="proof.css"></head>
+<body class="demo20"><main><div id="view"></div><small id="foot20"></small></main>
+<script src="proof.js"></script>
+<script>
+const map=new URLSearchParams(location.search).get('id')==='12';
+const view=document.querySelector('#view');
+view.innerHTML=proof20(map?12:8,true);
+document.querySelector('#foot20').textContent=map?'Демо · Оценка, отзывы и карта вымышлены':'Демо · Числа условные. Покупки не оформляются';
+if(map){
+ const reviews=['Очень удобно добираться от метро. Мастер помогла выбрать оттенок, результат понравился.','Записалась на вечер через сайт. Начали вовремя, в салоне было уютно.','Понравилось, что заранее объяснили, сколько займёт процедура и что входит в стоимость.'];
+ let n=0;
+ const panel=document.querySelector('.rating20'),read=document.querySelector('.read20');
+ panel.insertAdjacentHTML('beforeend','<section hidden><strong>Примеры отзывов</strong><p aria-live="polite"></p><div><button aria-label="Предыдущий отзыв">←</button><span></span><button aria-label="Следующий отзыв">→</button></div></section>');
+ const panelBody=panel.querySelector('section');
+ function show(){panelBody.querySelector('p').textContent=reviews[n];panelBody.querySelector('span').textContent=(n+1)+' из 3'}
+ panelBody.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{n=(n+(i?1:2))%3;show()});
+ read.onclick=()=>{
+  panelBody.hidden=!panelBody.hidden;
+  read.setAttribute('aria-expanded',!panelBody.hidden);
+  read.textContent=panelBody.hidden?'Посмотреть отзывы ↗':'Свернуть отзывы ↑';
+  view.classList.toggle('reading20',!panelBody.hidden);show()
+ }
+}else{
+ const buttons=view.querySelectorAll('.swatches20 button'),cart=view.querySelector('.cart20');
+ const basket=new Set();
+ let i=0;
+ function refresh(){
+  const [color,file,count]=colors20[i];
+  const photo=view.querySelector('.model20');
+  photo.src='../demo/widgets/assets/fvsport-tinder/'+file+'.jpg';photo.alt='Топ · '+color;
+  view.querySelector('.variant20').textContent=color;
+  view.querySelector('.tag20').textContent=['Топ Rise','Топ Импульс','Топ Spotlight'][i];
+  view.querySelector('.number20').textContent=count+' '+({one:'покупка',few:'покупки',many:'покупок'})[new Intl.PluralRules('ru').select(count)];
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  cart.textContent=basket.has(i)?'В корзине ✓':'В корзину';cart.setAttribute('aria-pressed',basket.has(i))
+ }
+ buttons.forEach((b,j)=>b.onclick=()=>{i=j;refresh()});
+ cart.onclick=()=>{if(basket.has(i))basket.delete(i);else basket.add(i);refresh()}
+}
+</script><script src="fit.js"></script></body></html>

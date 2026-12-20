@@ -1,0 +1,17 @@
+.cat-card{background:linear-gradient(120deg,#e1cbff,#aa89ea);padding:clamp(20px,5vw,56px);gap:20px}
+.cat-title{line-height:1.05;font-size:clamp(30px,5.3vw,54px)}
+.cat-subtitle{color:#352953}
+.cat-image-wrapper{max-height:none!important}
+.polaroid-frame{width:min(31vw,300px);margin:0;padding:8px 8px 24px}
+.polaroid-img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+@media(min-width:540px){
+ .cat-card{flex-direction:row!important;text-align:left}
+ .cat-content{width:54%;align-items:flex-start;margin:0}
+ .cat-image-wrapper{width:40%}
+}
+@media(max-width:539px){
+ .polaroid-frame{width:min(48vw,25vh)}
+ .cat-content{margin:0}
+ .cat-card{gap:22px}
+}
+.cat-card .cat-title{color:#362151}

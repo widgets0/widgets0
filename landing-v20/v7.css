@@ -1,0 +1,57 @@
+.perks,.routes{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.perks{font-size:14px;color:#b5b5b5;justify-content:center;margin:20px auto 0}
+.perks i{width:3px;height:3px;background:#888;border-radius:50%}
+.needs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+.needs a{display:flex;align-items:start;flex-direction:column;justify-content:space-between;gap:18px;border:1px solid #303030;background:#1b1b1b;padding:clamp(20px,2vw,32px);border-radius:16px}
+.needs a:hover,.needs a:focus-visible{background:#24221f;border-color:#886e50}
+.needs strong{font-size:clamp(19px,1.6vw,24px);font-weight:550;letter-spacing:-.04em;line-height:1.15}
+.needs span{color:#bbb;font-size:16px;flex:1}
+.needs b,#defaults{font-weight:480;color:#eacba5}
+.economy{display:grid;grid-template-columns: .9fr 1fr;gap:6%;margin-top:42px}
+.inputs label{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:16px;margin-bottom:12px}
+.inputs input{color:white;flex:0 0 32%;width:32%;min-width:0;background:#242424;padding:12px;border:1px solid #383838;font-size:16px;border-radius:9px}
+.inputs input:invalid{border-color:#ea9579}
+.inputs details{margin-top:18px}
+.inputs summary{font-size:17px}
+.inputs summary+label{margin-top:16px}
+#defaults{margin-top:18px;padding:4px 0}
+.impact{min-width:0;align-self:start;overflow-wrap:anywhere}
+.impact .gain{font-size:clamp(32px,3.8vw,60px);line-height:1.15}
+.impact table{width:100%;border-collapse:collapse;margin-bottom:24px;font-size:16px;table-layout:fixed;font-variant-numeric:tabular-nums}
+.impact th,.impact td{padding:10px 0;text-align:right;font-weight:470;border-bottom:1px solid #413c36}
+.impact th:first-child{text-align:left;width:26%}
+.impact th{color:#bdb7ae}
+.impact td:last-child,.net b{color:#f0cea0}
+.net b{display:block;font-size:23px}
+#film{align-items:center}
+#film video{border-radius:16px;aspect-ratio:16/9;background:#222}
+.routes{margin:28px 0 0;gap:6px}
+.routes button{color:#aaa;padding:11px 14px;border-radius:9px}
+.routes button:hover,.routes button[aria-pressed=true]{background:#252525;color:white}
+.extra{background:linear-gradient(140deg,#d9bcff,#9985c0)}
+.mock1{background:linear-gradient(150deg,#acd8cd,#7aaeaa)}
+.mock2{background:linear-gradient(145deg,#fbd7ad,#cb965f)}
+.extra>span{width:79%;background:#fffaf6;gap:3.5cqw;border-radius:3cqw;padding:5.5cqw;box-shadow:0 3cqw 10cqw #1112;font-size:4cqw}
+.extra small{font-size:3.4cqw;color:#676271}
+.extra strong{font-size:6.4cqw;line-height:1.1;letter-spacing:-.04em}
+.extra em{background:#26222e;color:white}
+.online.mock1>span{border-radius:4cqw 4cqw 4cqw .5cqw}
+.printed>span{width:68%;gap:2cqw;align-items:center;text-align:center;padding:4cqw}
+.printed img{width:30cqw;image-rendering:pixelated;background:#fff;padding:2cqw}
+.printed em{width:100%}
+.printed strong{font-size:5.3cqw}
+.printed.mock0>span{transform:rotate(-7deg)}
+.printed.mock2>span{transform:rotate(6deg)}
+#places .note{display:block;margin:20px 0 0}
+@media(max-width:980px){.needs{grid-template-columns:repeat(2,minmax(0,1fr))}.economy{gap:3%}.impact table{font-size:14px}}
+@media(max-width:800px){.economy{grid-template-columns:1fr;gap:30px}.perks{gap:6px;font-size:12px;text-wrap:balance;display:block}.perks i{display:inline-block;margin:0 6px;vertical-align:middle}.journey .old{display:flex}.journey .old .stub{display:none}.journey .old h3{font-size:20px}.routes button{font-size:13px;padding:9px}.inputs label{font-size:15px}.hero .actions a{white-space:normal}}
+@media(max-width:540px){.needs{grid-template-columns:1fr;gap:10px}.needs a{gap:7px;padding:17px}.needs span{font-size:15px}.impact table{font-size:13px}.routes{gap:3px}.routes button{padding:8px}.hero .actions a{font-size:12px;justify-content:center}.inputs input{padding:10px 6px}}
+.shifts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:12px 0 16px;font-size:16px}
+.shifts b{font-weight:550;color:#f0cea0;margin-left:4px}
+.perks span{white-space:nowrap}
+@media(max-width:800px){
+ .perks{display:flex;gap:5px}
+ .perks i{margin:0 2px}
+ .perks span:last-child{width:100%}
+ .perks i:last-of-type{display:none}
+}
