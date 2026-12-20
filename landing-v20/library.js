@@ -21,9 +21,11 @@ function initLibrary(){
  add(16,'Акционная форма с фото',5,'45',[1],'промокод скидка одежда магазин акция','experience.html?promo');
  add(17,'Онлайн-запись',9,'4',[11,4],'тренировка йога пробное расписание календарь','experience.html?booking');
  add(18,'Скретч-карта с подарком',3,'345',[1,4,8],'стереть подарок скидка приз купон','studio.html?scratch');
+ add(19,'Мессенджеры',5,'4',[1,3,4,5,7],'мессенджеры telegram whatsapp вконтакте vk чат связь консультация кнопки','experience.html?messengers');
+ add(20,'Видеовиджет',5,'24',[1,2,4,5,9],'видео видеовиджет ролик презентация история отзыв продукт','experience.html?video');
  items.find(x=>x.id===10).keys+=' остались вопросы гифка';
  for(const id of [8,12])items.find(x=>x.id===id).path='../landing-v20/proof.html?id='+id;
- const order=[0,2,3,18,14,16,4,17,10,15,1,11,5,6,7,12,8,9];
+ const order=[0,2,3,18,14,16,4,17,10,15,1,11,5,6,7,12,8,9,19,20];
  items.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
 }
 function art18(id){
@@ -48,7 +50,9 @@ function art18(id){
   5:'<span class="site18"><b>−20% на курсы　 01:24:09　 →</b>'+img('../demo/widgets/assets/candle-tinder-2.jpg')+'<strong>Мастерская<br>свечей</strong></span>',
   6:'<span class="phone18"><i></i><b>Акция　−20%</b><strong>Только сегодня</strong><em>Участвовать в акции</em></span>',
   7:'<span class="paper18">✦　♥　✧<b>Идеальный маникюр!</b>Ловите стразы и получите скидку<em>Начать игру →</em></span>',
-  9:img('../demo/assets/bike-game/cyclist3.png')+img('../demo/assets/bike-game/bonus-cut.png')+'<b>+1</b><i></i>'
+  9:img('../demo/assets/bike-game/cyclist3.png')+img('../demo/assets/bike-game/bonus-cut.png')+'<b>+1</b><i></i>',
+  19:'<span class="msg18"><small>Обычно отвечаем за 10 минут</small><b>Куда вам удобнее написать?</b><span class="msgBtns"><i style="--c:#2aabee">✈</i><i style="--c:#25d366">✆</i><i style="--c:#0077ff">VK</i></span><em>Написать нам</em></span>',
+  20:'<span class="video18"><img src="video-poster.jpg" alt=""><i>▶</i><span>Уборка за 60 секунд</span><b>Смотреть ↗</b></span>'
  };
  return '<span class="cover art18 a18-'+id+'" aria-hidden="true">'+designs[id]+'<span class="try19">Попробовать ↗</span></span>'
 }

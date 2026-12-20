@@ -97,6 +97,8 @@ const benefits = [
  "Предложите промокод на первый заказ",
  "Узнайте удобные день и время занятия",
  "Предложите стереть слой и забрать приз",
+ "Дайте клиенту выбрать удобный мессенджер",
+ "Покажите продукт в коротком видео и соберите заявки",
 ];
 const narrow19=matchMedia("(max-width:640px)");
 narrow19.addEventListener("change",()=>render());
@@ -240,17 +242,48 @@ document.addEventListener("click", (e) => {
     if(!extra19.hidden)search.focus();
   }
 });
+const form=$("#contact form"),statusNote=form.querySelector("small"),defaultNote="Отправка на am@olly-work.ru.";
 function choose(value){
  $("#choice").value=value;
  $("#selection span").textContent=value;
  $("#selection").hidden=!value;
- $("form small").textContent="Демо-форма · Отправка отключена";
+ if(!form.dataset.busy){statusNote.textContent=defaultNote;statusNote.classList.remove("done","error")}
 }
 $("#selection button").onclick=()=>choose("");
-$("form").onsubmit=e=>{
+form.onsubmit=async e=>{
  e.preventDefault();
- $("form small").textContent="Демо завершено. Данные не отправлены.";
- $("form small").classList.add("done");
+ if(form.dataset.busy)return;
+ const data=Object.fromEntries(new FormData(form)),button=form.querySelector("button.primary");
+ form.dataset.busy="1";button.disabled=true;
+ statusNote.classList.remove("done","error");
+ statusNote.textContent="Отправляем заявку… Это может занять до минуты.";
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),110000);
+ try{
+  const res=await fetch("https://formsubmit.co/ajax/am@olly-work.ru",{
+   method:"POST",
+   headers:{"Content-Type":"application/json","Accept":"application/json"},
+   body:JSON.stringify({task:data.task,contact:data.contact,widget:data.widget||"не выбран",_subject:"Заявка с лендинга Olly",_template:"table",_captcha:"false"}),
+   signal:controller.signal
+  });
+  const result=await res.json();
+  if(result&&(String(result.success)==="true"||/activation/i.test(result.message||""))){
+   form.reset();choose("");
+   statusNote.textContent="Заявка отправлена на am@olly-work.ru. Ответим по указанному контакту.";
+   statusNote.classList.add("done");
+  }else throw new Error(result&&result.message||"send failed");
+ }catch(err){
+  const body="Задача: "+(data.task||"")+"\nКонтакт: "+(data.contact||"")+(data.widget?"\nВиджет: "+data.widget:"");
+  const link=document.createElement("a");
+  link.className="fallback";
+  link.href="mailto:am@olly-work.ru?subject="+encodeURIComponent("Заявка с лендинга Olly")+"&body="+encodeURIComponent(body);
+  link.textContent="Открыть письмо на am@olly-work.ru";
+  statusNote.classList.remove("done");
+  statusNote.classList.add("error");
+  statusNote.textContent="Не удалось отправить автоматически. ";
+  statusNote.append(link);
+ }finally{
+  clearTimeout(timer);delete form.dataset.busy;button.disabled=false;
+ }
 };
 const film=$("#problemMedia video");
 if(film&&!matchMedia('(prefers-reduced-motion: reduce)').matches){

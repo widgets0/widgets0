@@ -106,4 +106,33 @@ function tour(){
  }
  show(0)
 }
-({promo,booking,tour})[mode]();
+function messengers(){
+ const list=[['Telegram','✈','#2aabee'],['WhatsApp','✆','#25d366'],['ВКонтакте','VK','#0077ff']];
+ function show(){
+  page('<div class="msSite"><div class="msHero"><small>Студия «Лента»</small><h1>Маникюр, который держится</h1><p>Запись на этой неделе · свободные окна</p></div><div class="msLines"><i></i><i></i><i></i></div><div class="msPanel"><small>Обычно отвечаем за 10 минут</small><b>Куда вам удобнее написать?</b>'+list.map(([name,ic,c])=>'<button data-ms="'+name+'" style="--c:'+c+'"><i>'+ic+'</i>'+name+'</button>').join('')+'<small>Демо · сообщение не отправится</small></div></div>');
+  box.querySelectorAll('[data-ms]').forEach(b=>b.onclick=()=>write(b.dataset.ms));
+ }
+ function write(mode){
+  page('<button class="link">← Выбрать другой мессенджер</button><h1>Написать в '+mode+'</h1><form><label>Как к вам обращаться<input name="name" value="Анна" required maxlength="40" pattern=".*\\S.*"></label><label>Сообщение<textarea name="msg" rows="3" required>Здравствуйте! Хочу записаться на маникюр.</textarea></label>'+next('Открыть чат')+note+'</form>');
+  box.querySelector('.link').onclick=show;
+  box.querySelector('form').onsubmit=e=>{
+   e.preventDefault();
+   const v=Object.fromEntries(new FormData(e.target));
+   page('<h1>Сообщение готово</h1><div class="panel">'+v.msg+'</div><b>'+v.name+' · '+mode+'</b><p class="msHint">В рабочем виджете кнопка откроет чат в выбранном мессенджере с этим сообщением.</p>'+next('Попробовать ещё раз')+note);
+   box.querySelector('button').onclick=show;
+  }
+ }
+ show()
+}
+function video(){
+ function show(){
+  page('<div class="vwHead"><small>Видеовиджет · пример на сайте</small><h1>Уборка за 60 секунд</h1></div><div class="vwPlayer"><video controls playsinline preload="metadata" poster="video-poster.jpg"><source src="cleaning.mp4" type="video/mp4"></video><span class="vwBadge">▶ Видео</span></div><p class="vwCopy">Покажите продукт или услугу в деле, а под видео оставьте кнопку с заявкой.</p><button class="primary" id="vwCta">Получить расчёт</button>'+note);
+  by('vwCta').onclick=form;
+ }
+ function form(){
+  page('<h1>Получить расчёт</h1><p class="vwCopy">Заявка после просмотра видео.</p><form><label>Имя<input name="customer" value="Анна" required maxlength="40" pattern=".*\\S.*"></label>'+phone+next('Оставить заявку')+note+'</form>');
+  submit('Пример заявки в Telegram',()=> 'Заявка после видео\nКлиент посмотрел ролик «Уборка за 60 секунд»');
+ }
+ show()
+}
+({promo,booking,tour,messengers,video})[mode]();

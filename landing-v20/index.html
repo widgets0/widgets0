@@ -6,7 +6,7 @@
     <title>Olly · Больше заявок с того же трафика</title>
     <link rel="stylesheet" href="../ui/style.css" />
     <link rel="stylesheet" href="landing.css" />
-  <link rel="stylesheet" href="scenes.css"><link rel="stylesheet" href="v7.css"><link rel="stylesheet" href="v8.css"><link rel="stylesheet" href="v10.css"><link rel="stylesheet" href="v11.css"><link rel="stylesheet" href="heroes.css"><link rel="stylesheet" href="second.css"><link rel="stylesheet" href="third.css"><link rel="stylesheet" href="industry.css"><link rel="stylesheet" href="library.css"><link rel="stylesheet" href="showcase.css"><link rel="stylesheet" href="proof.css"></head>
+  <link rel="stylesheet" href="scenes.css"><link rel="stylesheet" href="v7.css"><link rel="stylesheet" href="v8.css"><link rel="stylesheet" href="v10.css"><link rel="stylesheet" href="v11.css"><link rel="stylesheet" href="heroes.css"><link rel="stylesheet" href="second.css"><link rel="stylesheet" href="third.css"><link rel="stylesheet" href="industry.css"><link rel="stylesheet" href="library.css"><link rel="stylesheet" href="showcase.css"><link rel="stylesheet" href="proof.css"><link rel="stylesheet" href="v12.css"></head>
   <body class="a" id="top">
     <header>
       <a class="brand" href="#top">Olly</a>
@@ -38,7 +38,7 @@
 <div id="story" aria-live="polite"></div></section>
 <section class="block" id="library">
         <div class="head">
-          <h2>Готовые виджеты <sup>18</sup></h2>
+          <h2>Готовые виджеты <sup>20</sup></h2>
           <button id="options19" aria-expanded="false" aria-controls="extra19">Поиск и фильтры ＋</button>
         </div>
         <p class="lead">Поиграйте, пройдите квиз или рассчитайте стоимость. Каждый виджет адаптируем под ваш бизнес и дизайн сайта.</p>
@@ -89,10 +89,39 @@
 <div class="impact" aria-live="polite"><small>Цель на месяц · дополнительные заявки</small><div class="pills" id="goals"><button aria-pressed="false" data-tab="0">+10 заявок</button><button aria-pressed="true" data-tab="1">+20 заявок</button><button aria-pressed="false" data-tab="2">+30 заявок</button></div><div id="estimate"></div><small><span id="assumption"></span></small></div></div></section>
 
 <section class="block" id="places">
-<h2>Работает даже без сайта</h2>
-<p class="lead">Нажмите на любой пример, чтобы увидеть, что откроется у клиента.</p>
-<div class="routes" role="group" aria-label="Примеры размещения"><button data-route="0" aria-pressed="true">На сайте и в соцсетях</button><button data-route="1" aria-pressed="false">В рекламе и сообщениях</button><button data-route="2" aria-pressed="false">В точках продаж</button><button id="pause">Пауза Ⅱ</button></div>
+<h2>Где использовать</h2>
+<p class="lead">Виджет работает не только на сайте: в Telegram, ВКонтакте, по QR-коду или прямой ссылке. Нажмите на пример — откроется виджет.</p>
+<div class="routes" role="group" aria-label="Каналы размещения"><button data-route="0" aria-pressed="true">Сайт</button><button data-route="1" aria-pressed="false">Telegram</button><button data-route="2" aria-pressed="false">ВКонтакте</button><button data-route="3" aria-pressed="false">QR-коды</button><button data-route="4" aria-pressed="false">Прямая ссылка</button><button id="pause">Пауза Ⅱ</button></div>
 <div class="locations" id="channels"></div><small class="note">QR-коды на макетах ведут в галерею Olly.</small></section>
+<section class="block" id="integrations">
+<h2>Интеграции и аналитика</h2>
+<p class="lead">Базово заявки приходят в Telegram. По запросу подключаем Яндекс.Метрику, CRM, вебхуки и почту — под ваши процессы.</p>
+<div class="intGrid">
+  <div class="intFlow">
+    <small>Куда приходит заявка</small>
+    <div class="flowSteps"><span>Виджет</span><i>→</i><span>Заявка с расчётом</span><i>→</i><b>Telegram <em>базово</em></b></div>
+    <div class="intChips">
+      <span>Яндекс.Метрика <em>по запросу</em></span>
+      <span>CRM <em>по запросу</em></span>
+      <span>Вебхуки <em>по запросу</em></span>
+      <span>Почта <em>по запросу</em></span>
+    </div>
+    <p class="intNote">В базовый запуск входит только доставка заявок в Telegram. Метрику, CRM (например, amoCRM или Битрикс24), вебхуки и почту подключаем отдельно — состав работ и стоимость согласуем заранее.</p>
+  </div>
+  <div class="intDemo" aria-label="Примеры настройки аналитики и CRM">
+    <div class="metricCard">
+      <small>Пример настройки · События в Яндекс.Метрике</small>
+      <div class="eventRow"><i></i><b>Открыл виджет</b><span>widget_open</span></div>
+      <div class="eventRow"><i></i><b>Дошёл до расчёта</b><span>calc_view</span></div>
+      <div class="eventRow"><i></i><b>Оставил заявку</b><span>lead_sent</span></div>
+    </div>
+    <div class="crmCard">
+      <small>Пример настройки · Новая сделка в CRM</small>
+      <div class="crmHead"><span class="crmAvatar" aria-hidden="true">А</span><div><b>Анна · +7 900 000-21-83</b><small>Калькулятор уборки · 5 350 ₽</small></div><em>Новая</em></div>
+      <div class="crmMeta"><span>Источник: сайт</span><span>Виджет: расчёт уборки</span></div>
+    </div>
+  </div>
+</div></section>
 <section class="block" id="reviews"><h2>Отзывы о работе с Olly</h2><p class="lead">Что говорят после запуска виджетов.</p><div class="quotes"><blockquote><div class="stars" aria-label="Оценка 5 из 5">★★★★★</div><p>«Мы прислали ссылку на прайс и цвета студии. Администратор проверила игру на телефоне и сразу увидела, как будет выглядеть заявка.»</p><div class="quoteAuthor"><span class="avatar av1" aria-hidden="true">СМ</span><span><strong>Студия маникюра</strong><small>Игра со скидкой</small></span></div></blockquote><blockquote><div class="stars" aria-label="Оценка 5 из 5">★★★★★</div><p>«Раньше начинали каждый звонок с метража и списка услуг. Теперь открываю заявку и могу сразу предложить время выезда.»</p><div class="quoteAuthor"><span class="avatar av2" aria-hidden="true">КК</span><span><strong>Клининговая компания</strong><small>Калькулятор уборки</small></span></div></blockquote><blockquote><div class="stars" aria-label="Оценка 5 из 5">★★★★★</div><p>«Сначала поставили тест на страницу курсов. Потом стали отправлять ту же ссылку в чате, когда нас спрашивают, с чего начать.»</p><div class="quoteAuthor"><span class="avatar av3" aria-hidden="true">ОШ</span><span><strong>Онлайн-школа</strong><small>Квиз для подбора курса</small></span></div></blockquote></div></section>
 <section class="pilot" id="trial"><h2>От ссылки на сайт до запуска</h2><p>Стандартный виджет установим за 1–2 рабочих дня после получения материалов и доступа. Стоимость и условия теста согласуем заранее.</p>
 <div class="checks"><div><h3>01 · Вы присылаете ссылку</h3><p>Предложим виджет и место для него на странице.</p></div><div><h3>02 · Готовим пример</h3><p>Настроим дизайн, тексты и сценарий. Вы проверите всё до установки.</p></div><div><h3>03 · Устанавливаем</h3><p>Добавим код и проверим заявку в Telegram с телефона и компьютера.</p></div><div><h3>04 · Смотрим результат</h3><p>Через 14 дней сравним обращения и заказы со всей страницы. Если данных мало, продолжим наблюдение по договорённости.</p></div></div><a href="#contact" id="pilot" class="primary">Обсудить запуск ↗</a></section>
@@ -124,8 +153,9 @@
           </details><details>
             <summary>Куда придут заявки?</summary>
             <p>
-              В выбранный чат Telegram — вам или менеджеру. CRM, почта и SMS в
-              базовый запуск не входят.
+              В выбранный чат Telegram — вам или менеджеру. По запросу подключаем
+              Яндекс.Метрику, CRM, вебхуки и почту. В базовый запуск они не
+              входят — состав и стоимость согласуем заранее.
             </p>
           </details><details><summary>Вы гарантируете рост заявок?</summary>
             <p>
@@ -140,9 +170,10 @@
 
 <section class="block split" id="contact">
         <div>
-          <h2>Покажем, как это будет выглядеть у вас</h2><p>Пришлите ссылку или расскажите о бизнесе. Подберём виджет, предложим оформление и место для него, назовём стоимость и сроки.</p><a href="mailto:vvvamr@yandex.ru">vvvamr@yandex.ru ↗</a>
+          <h2>Покажем, как это будет выглядеть у вас</h2><p>Пришлите ссылку или расскажите о бизнесе. Подберём виджет, предложим оформление и место для него, назовём стоимость и сроки.</p><a href="mailto:am@olly-work.ru">am@olly-work.ru ↗</a>
         </div>
-        <form>
+        <form action="https://formsubmit.co/am@olly-work.ru" method="POST">
+          <input type="hidden" name="_subject" value="Заявка с лендинга Olly" /><input type="hidden" name="_template" value="table" /><input type="hidden" name="_captcha" value="false" /><input type="text" name="_honey" style="display: none" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <label>Ссылка на сайт или описание задачи<textarea name="task" required rows="2" placeholder="https://example.ru/uslugi"></textarea></label>
 <label
             >Telegram или телефон<input
@@ -165,7 +196,7 @@
           >
           <button class="primary">Получить предложение ↗</button
           ><small role="status"
-            >Демо-форма. Используйте тестовые данные, отправка отключена.</small
+            >Отправка на am@olly-work.ru.</small
           >
         </form>
       </section>

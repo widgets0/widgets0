@@ -45,22 +45,40 @@ $("#defaults").onclick=()=>{
 updateEconomy();
 
 const channels=$("#channels");
-const mockups=[
- [2,'На сайте','Встройте расчёт на страницу с ценами.','web','<span class="win"><small>● ● ●　　　Уборка квартир</small><strong>Чистый дом.<br>Свободный вечер.</strong><span>Площадь квартиры　　 55 м²</span><i></i><b>3 850 ₽</b><em>Заказать уборку ↗</em></span>'],
- [1,'В соцсетях','Ведите из поста к подборке товаров.','tg','<span class="phoneMock"><small>9:41　　　　 ● ▰</small><b>‹　 Forma　 ·　 канал</b><span class="postBody"><span class="duo"><img src="top-soft-red.webp" alt=""><img src="top-impuls-goluboy.webp" alt=""></span><strong>Новая коллекция</strong>Найдите свой образ для тренировок.<small>♥ 128　　◉ 2,4 тыс.　10:15</small></span><em>Собрать подборку ↗</em></span>'],
- [9,'На упаковке','Предложите бонус к следующему заказу.','paper parcel10','<span class="tag">Бонус к заказу<img src="qr.png" alt=""></span>'],
- [3,'В рекламе','Откройте квиз прямо из объявления.','ad','<span class="feed"><span class="author">Мастерская свечей<small>Реклама　 ·　 сегодня</small></span><span class="creative">Создайте свою<br>первую свечу</span><em>Подобрать курс ↗</em><small>♡ 247　　 ◯ 18　　 ⤴ 35</small></span>'],
- [1,'В переписке','Отправьте подборку по ссылке в чате.','chat','<span class="phoneMock"><small>9:41　　　　 ● ▰</small><b>‹　 Анна · консультант</b><span>Поможете подобрать топ?<small>12:01 ✓✓</small></span><span>Да! Отметьте модели, а я проверю ваш размер.<small>12:02</small></span><em>Подобрать товары ↗</em><small>　Сообщение　　　　 ◉</small></span>'],
- [0,'В рассылке','Пригласите подписчиков на розыгрыш.','mail','<span class="letter"><small>‹　Входящие　　　　　 ☆</small><strong>Ваш подарок к старту</strong><span class="author">Школа свечеварения<small>Кому　 мне　⌄</small></span><span class="gift">✦</span><span>Анна, у нас для вас сюрприз. Крутите колесо и забирайте приз!</span><em>Забрать подарок ↗</em></span>'],
- [7,'На визитке','Предложите скидку на первый визит.','paper card10','<span class="tag"><b>Luna</b>−15% на маникюр<img src="qr.png" alt=""></span>'],
- [3,'На стойке','Помогите гостю выбрать мастер-класс.','paper stand10','<span class="tag">Какую свечу<br>создать?<img src="qr.png" alt=""><small>Пройти тест</small></span>'],
- [13,'В меню','Разыграйте десерт или напиток к заказу.','paper menu10','<span class="tag">✦<br>Подарок<br>к заказу<img src="qr.png" alt=""><small>Крутите колесо</small></span>']
+const routeSets=[
+ [
+  [2,'На сайте','Встройте расчёт на страницу с ценами.','web','<span class="win"><small>● ● ●　　　Уборка квартир</small><strong>Чистый дом.<br>Свободный вечер.</strong><span>Площадь квартиры　　 55 м²</span><i></i><b>3 850 ₽</b><em>Заказать уборку ↗</em></span>'],
+  [3,'На странице услуги','Помогите выбрать услугу или формат.','siteQuiz','<span class="siteWin"><small>● ● ●　　　Страница услуги</small><b>Ремонт под ключ</b><span class="siteQuizCard"><small>Шаг 1 из 5</small><strong>Какой стиль вам ближе?</strong><span class="siteRooms"><img src="rooms/1600210492486-724fe5c67fb0.jpg" alt=""><img src="rooms/1600607687939-ce8a6c25118c.jpg" alt=""><img src="rooms/1600566753086-00f18fb6b3ea.jpg" alt=""><img src="rooms/1600607687920-4e2a09cf159d.jpg" alt=""></span></span></span>'],
+  [16,'В карточке товара','Покажите акцию рядом с ценой.','siteCard','<span class="siteWin"><small>● ● ●　　　Карточка товара</small><span class="siteCardBody"><img src="top-soft-red.webp" alt=""><span><b>Топ «Софт»</b><small>Новая коллекция</small><strong>−20%</strong><em>Получить код ↗</em></span></span></span>']
+ ],
+ [
+  [1,'В канале','Опубликуйте пост с кнопкой — виджет откроется прямо в Telegram.','tg','<span class="phoneMock"><small>9:41　　　　 ● ▰</small><b>‹　 Forma　 ·　 канал</b><span class="postBody"><span class="duo"><img src="top-soft-red.webp" alt=""><img src="top-impuls-goluboy.webp" alt=""></span><strong>Новая коллекция</strong>Найдите свой образ для тренировок.<small>♥ 128　　◉ 2,4 тыс.　10:15</small></span><em>Собрать подборку ↗</em></span>'],
+  [2,'В боте','Добавьте кнопку с расчётом в Telegram-бот.','bot','<span class="phoneMock"><small>9:41　　　　 ● ▰</small><b>‹　 Чистый дом · бот</b><span class="botMsg">Здравствуйте! Рассчитайте стоимость уборки за минуту.<small>10:24</small></span><span class="botBtns"><em>Рассчитать уборку ↗</em><em>Задать вопрос</em></span></span>'],
+  [1,'В переписке','Отправьте ссылку в чате — клиент откроет виджет в один тап.','chat','<span class="phoneMock"><small>9:41　　　　 ● ▰</small><b>‹　 Анна · консультант</b><span>Поможете подобрать топ?<small>12:01 ✓✓</small></span><span>Да! Отметьте модели, а я проверю ваш размер.<small>12:02</small></span><em>Подобрать товары ↗</em><small>　Сообщение　　　　 ◉</small></span>']
+ ],
+ [
+  [16,'В сообществе','Опубликуйте пост с кнопкой в паблике.','vk','<span class="vkPost"><span class="vkHead"><i>F</i><span><b>Forma</b><small>сообщество · 10:15</small></span></span><span class="vkText">Новая коллекция уже здесь. Соберите образ и получите −20% на первый заказ.</span><span class="vkPhoto"><img src="top-soft-red.webp" alt=""></span><em>Получить промокод ↗</em><small class="vkStats">♥ 128　　◯ 14　　↗ 6</small></span>'],
+  [17,'В историях','Добавьте стикер со ссылкой на виджет.','story','<span class="storyCard"><span class="storyBars"><i></i><i></i><i></i></span><small>Студия «Центр» · реклама</small><img src="travel/1517841905240-472988babdf9.jpg" alt=""><span class="storyText"><b>Пробная тренировка</b>Йога · 60 мин · бесплатно</span><em>Записаться ↗</em></span>'],
+  [3,'В сообщениях','Отправьте квиз в диалоге с клиентом.','vkchat','<span class="phoneMock"><small>9:41　　　　 ● ▰</small><b>‹　 Forma · сообщение</b><span>Не знаете, какой курс выбрать?<small>12:01</small></span><span>Пройдите короткий тест — подберём программу.<small>12:02 ✓✓</small></span><em>Пройти квиз ↗</em></span>']
+ ],
+ [
+  [9,'На упаковке','Предложите бонус к следующему заказу.','paper parcel10','<span class="tag">Бонус к заказу<img src="qr.png" alt=""></span>'],
+  [7,'На визитке','Предложите скидку на первый визит.','paper card10','<span class="tag"><b>Luna</b>−15% на маникюр<img src="qr.png" alt=""></span>'],
+  [3,'На стойке','Помогите гостю выбрать мастер-класс.','paper stand10','<span class="tag">Какую свечу<br>создать?<img src="qr.png" alt=""><small>Пройти тест</small></span>'],
+  [13,'В меню','Разыграйте десерт или напиток к заказу.','paper menu10','<span class="tag">✦<br>Подарок<br>к заказу<img src="qr.png" alt=""><small>Крутите колесо</small></span>']
+ ],
+ [
+  [3,'В рекламе','Откройте квиз прямо из объявления.','ad','<span class="feed"><span class="author">Мастерская свечей<small>Реклама　 ·　 сегодня</small></span><span class="creative">Создайте свою<br>первую свечу</span><em>Подобрать курс ↗</em><small>♡ 247　　 ◯ 18　　 ⤴ 35</small></span>'],
+  [0,'В рассылке','Пригласите подписчиков на розыгрыш.','mail','<span class="letter"><small>‹　Входящие　　　　　 ☆</small><strong>Ваш подарок к старту</strong><span class="author">Школа свечеварения<small>Кому　 мне　⌄</small></span><span class="gift">✦</span><span>Анна, у нас для вас сюрприз. Крутите колесо и забирайте приз!</span><em>Забрать подарок ↗</em></span>'],
+  [16,'В сообщении','Отправьте короткую ссылку в SMS или мессенджере.','sms','<span class="phoneMock"><small>9:41　　　　 ● ▰</small><b>‹　 Сообщения</b><span>Скидка −20% на первый заказ. Получите промокод по ссылке:<small>olly.ru/promo</small></span><em>Открыть форму ↗</em></span>']
+ ]
 ];
 const routes=document.querySelectorAll("[data-route]");
 function setRoute(button){
   routes.forEach(el=>el.setAttribute('aria-pressed',el===button));
-  const n=+button.dataset.route;
-  channels.innerHTML=mockups.slice(n*3,n*3+3).map(([id,title,copy,style,scene])=>
+  const list=routeSets[+button.dataset.route];
+  channels.dataset.count=list.length;
+  channels.innerHTML=list.map(([id,title,copy,style,scene])=>
    '<div><button class="scene '+style+'" data-demo="'+id+'" aria-label="'+title+' — открыть демо">'+scene+'</button><h3>'+title+'</h3><p>'+copy+'</p></div>').join("");
 }
 setRoute(routes[0]);
@@ -75,7 +93,8 @@ pause.onclick=()=>{running=!running;elapsed=0;control()};
 function manual(button){setRoute(button);running=false;elapsed=0;control()}
 routes.forEach(button=>button.onclick=()=>manual(button));
 function next(delta){
- return routes[([...routes].findIndex(x=>x.getAttribute('aria-pressed')==='true')+delta+3)%3];
+ const all=[...routes],count=all.length;
+ return all[(all.findIndex(x=>x.getAttribute('aria-pressed')==='true')+delta+count)%count];
 }
 let startX;
 channels.addEventListener("touchstart",e=>startX=e.touches[0].clientX,{passive:true});

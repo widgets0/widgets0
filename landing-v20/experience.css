@@ -2,7 +2,8 @@
 *{box-sizing:border-box}
 body{margin:0;display:grid;place-items:center;min-height:100dvh;background:var(--back);padding:16px;font:15px/1.4 Inter,Arial,sans-serif;letter-spacing:-.02em;color:#20202b;--ink:#25242b;--back:#e6e5f1}
 main{width:min(100%,458px);min-width:0;background:white;box-shadow:0 12px 55px #1a20491a;border-radius:22px;padding:24px}
-button,input,select{font:inherit;color:inherit;width:100%;min-width:0;border:1px solid #e4e3eb;background:white;border-radius:10px;padding:10px 12px}
+button,input,select,textarea{font:inherit;color:inherit;width:100%;min-width:0;border:1px solid #e4e3eb;background:white;border-radius:10px;padding:10px 12px}
+textarea{resize:vertical;line-height:1.4}
 button{cursor:pointer;font-weight:600;letter-spacing:-.02em}
 button:is(:hover,:focus-visible){outline:2px solid var(--ink);outline-offset:1px}
 button[aria-pressed=true],.primary{background:var(--ink);border-color:var(--ink);color:white}
@@ -79,3 +80,32 @@ h2{font-size:20px;letter-spacing:-.035em}
  .info{font-size:13px}
  .profile{margin:7px 0}
 }
+.messengers{--back:#dbeafe;--ink:#1f4f9c}
+.msSite{position:relative;background:#f6f4ef;border-radius:18px;padding:22px;overflow:hidden;min-height:430px}
+.msHero small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8a7a66;margin:0;font-weight:600}
+.msHero h1{font-size:clamp(25px,5vw,34px);margin:6px 0 8px;color:#241f1a}
+.msHero p{margin:0;color:#6b6258;font-size:14px}
+.msLines{display:grid;gap:10px;margin:22px 0 0;width:62%}
+.msLines i{height:10px;border-radius:6px;background:#e3ded4}
+.msLines i:nth-child(2){width:82%}
+.msLines i:nth-child(3){width:64%}
+.msPanel{margin-top:28px;background:#fff;border-radius:18px;padding:18px;box-shadow:0 10px 30px #1b2a4a1f;display:flex;flex-direction:column;gap:9px;max-width:310px;margin-left:auto}
+.msPanel>b{font-size:17px;letter-spacing:-.03em}
+.msPanel>small{text-align:left;margin:0;color:#6b6f7c;font-size:12px}
+.msPanel button{display:flex;align-items:center;gap:10px;margin:0;font-weight:600;padding:11px 12px}
+.msPanel button i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-style:normal;font-size:13px;flex:none}
+.msHint{font-size:13px;color:#5d6170;margin:0}
+.video{--back:#182233;--ink:#f2c35b}
+.video main{background:#101826;color:#f3f5fa;width:min(100%,600px)}
+.video h1{color:#fff}
+.video small{color:#aab6c9}
+.video .vwHead>small{margin:0 0 6px;text-align:left;color:#f2c35b;font-weight:600}
+.vwPlayer{position:relative;margin:16px 0;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 12px 34px #0006}
+.vwPlayer video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.vwBadge{position:absolute;top:12px;left:12px;background:#0009;color:#fff;font-size:12px;padding:5px 9px;border-radius:20px;letter-spacing:.02em}
+.vwCopy{font-size:14px;color:#c3cddd;margin:0 0 4px;line-height:1.5}
+.video label{color:#dfe6f2}
+.video input{border-color:#33415a;background:#1a2538;color:#fff}
+.video .panel{background:#1c2940;color:#fff}
+.video .primary{background:#f2c35b;border-color:#f2c35b;color:#182233}
+.video .link{color:#f2c35b}
