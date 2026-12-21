@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новогодняя форма с таймером</title>
+<link rel="stylesheet" href="style.css">
+<body data-mode="a">
+<main>
+<article>
+<div class="photo">
+<img src="a.png" alt="">
+<div class="time" role="timer"><div>До конца акции</div>
+<div class="clock"><b>00</b><b>00</b><b>00</b><b>00</b></div></div>
+</div>
+<section>
+<div class="label">✦　Новогодняя распродажа</div>
+<h1>−50%</h1>
+<h2>на все курсы школы</h2>
+<p>Оставьте контакты до 31 декабря включительно. Мы поможем выбрать курс и закрепим за вами скидку.</p>
+<form>
+<input required autocomplete="given-name" aria-label="Имя" placeholder="Ваше имя" pattern=".*\S.*">
+<input required autocomplete="tel" type="tel" aria-label="Телефон" placeholder="+7 (___) ___-__-__" pattern="[+]?[\d\-\(\) ]{7,24}">
+<label class="consent"><input type="checkbox" required><span>Согласен на обработку персональных данных</span></label>
+<button class="submit">Получить скидку <span>↗</span></button>
+</form>
+<div id="done" role="status" hidden><h2>Скидка за вами!</h2><p>Это пример подтверждения. Данные не отправлены.</p><button class="submit">Ещё раз</button></div>
+</section>
+<canvas aria-hidden="true"></canvas>
+<div class="lights" aria-hidden="true"></div>
+</article>
+</main>
+<script src="app.js"></script>
+</body></html>

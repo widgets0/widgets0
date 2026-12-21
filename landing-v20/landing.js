@@ -43,25 +43,8 @@ try {
 const mark =
   '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3H18V21L12 17L6 21Z"/></svg>';
 $("#saved").innerHTML = mark;
-const primary19=[0,1,2,4,5,8];
-$(".tabs").innerHTML = types
-  .map((n, i) => '<button data-type="' + i + '">' + n + "</button>")
-  .join("");
-const tabs19=$(".tabs");
 const extra19=$("#extra19");
-const moreTypes=document.createElement("button");
-moreTypes.textContent="Ещё ↓";
-moreTypes.setAttribute("aria-expanded","false");
-const extraTabs=[...tabs19.children].filter(b=>!primary19.includes(+b.dataset.type));
-for(const i of primary19)tabs19.append($('[data-type="'+i+'"]'));
-tabs19.append(...extraTabs,moreTypes);
-function types19(open){
- extraTabs.forEach(b=>b.hidden=!open&&+b.dataset.type!==tab);
- moreTypes.textContent=open?"Скрыть ↑":"Ещё ↓";
- moreTypes.setAttribute("aria-expanded",open);
-}
-types19(false);
-moreTypes.onclick=()=>types19(moreTypes.getAttribute("aria-expanded")!=="true");
+$(".tabs").innerHTML=needs21.map((label,i)=>'<button data-type="'+i+'">'+label+'</button>').join('');
 function filters19(open){
  extra19.hidden=!open;
  $("#options19").setAttribute("aria-expanded",open);
@@ -69,7 +52,7 @@ function filters19(open){
 }
 $("#options19").onclick=()=>filters19(extra19.hidden);
 for (const [el, list] of [
-  ["#goal", [...goals, "Вернуть покупателя"]],
+  ["#goal", ["Все типы", ...types.slice(1)]],
   ["#sector", sectors],
 ])
   list.forEach((v, i) => $(el).add(new Option(v, i)));
@@ -97,9 +80,12 @@ const benefits = [
  "Предложите промокод на первый заказ",
  "Узнайте удобные день и время занятия",
  "Предложите стереть слой и забрать приз",
- "Дайте клиенту выбрать удобный мессенджер",
- "Покажите продукт в коротком видео и соберите заявки",
 ];
+benefits[52]="Дайте клиенту выбрать удобный мессенджер";
+benefits[53]="Покажите продукт в коротком видео и соберите заявки";
+for(const [id,entry] of Object.entries(collection21))benefits[id]=entry.benefit;
+for(const [id,item] of Object.entries(clean23))benefits[id]=item.benefit;
+for(const [id,item] of Object.entries(store24))benefits[id]=item.copy;
 const narrow19=matchMedia("(max-width:640px)");
 narrow19.addEventListener("change",()=>render());
 function render() {
@@ -109,8 +95,8 @@ function render() {
   const list = items.filter(
     (x) =>
       (!onlySaved || bookmarks.includes(x.id)) &&
-      (!tab || x.type === tab) &&
-      (!g || (g === 7 ? x.id === 9 : x.g.includes(g))) &&
+      (!tab || audiences21[tab].includes(x.id)) &&
+      (!g || x.type===g) &&
       (!s || x.s.includes(s)) &&
       q
         .split(/\s+/)
@@ -125,6 +111,7 @@ function render() {
               x.keys,
               types[x.type],
               ...x.industries,
+              ...needs21.filter((_,i)=>i&&audiences21[i].includes(x.id)),
               ...[...x.g].map((n) => goals[n]),
               x.g.includes("4") ? "получить контакты оставить заявку" : "",
               x.g.includes("5") ? "акция скидки" : "",
@@ -166,8 +153,7 @@ function render() {
 search.oninput = $("#goal").onchange = $("#sector").onchange = render;
 more.onclick = () => {
   expanded = !expanded;
-  filters19(expanded);
-  types19(expanded);
+  if(!expanded)filters19(false);
   render();
   if (!expanded) $("#library").scrollIntoView();
 };
@@ -181,21 +167,37 @@ let current;
 function openDemo(id, candles=false, library=false) {
   const sector=examples17[Number(id)-100];
   current = sector ? {id:Number(id),name:sector.name+" · "+sector.tool,path:"../landing-v20/demo.html?i="+(Number(id)-100)} : +id===13 ? {id:13,name:"Колесо подарков для кафе",path:"../landing-v20/cafe.html?preview=1"} : findItem(id);
-  $("#quizMode").hidden=+id!==3;
+  const dealerTab=library&&document.querySelector('#choice22:not([hidden]) [data-industry="2"][aria-pressed=true]');
+  const shopTab=library&&document.querySelector('#choice22:not([hidden]) [data-industry="1"][aria-pressed=true]');
+  const cleanTab=library&&document.querySelector('#choice22:not([hidden]) [data-industry="0"][aria-pressed=true]');
+  const cleaning=library&&(clean23[id]||(+id===12&&cleanTab));
+  const store=library&&store24[id];
+  if(store)current={...current,path:'../landing-v20/store.html?id='+id,name:store.name};
+  if(cleaning)current={...current,path:'../landing-v20/workshop.html?id='+id,name:clean23[id]?.name||current.name};
+  if(cleanTab&&+id===52)current={...current,path:'../landing-v20/workshop.html?id=52&clean=1',name:findItem(id).name};
+  if(dealerTab&&(+id===12||+id===52))current={...current,path:'../landing-v20/workshop.html?id='+id+'&dealer=1',name:findItem(id).name};
+  if(shopTab&&(+id===12||+id===52))current={...current,path:'../landing-v20/workshop.html?id='+id+'&shop=1',name:findItem(id).name};
+  const retail=library&&retail25[id]&&shopTab;
+  if(retail)current={...current,path:+id===20?'../landing-v20/workshop.html?id=20&shop=1':'../landing-v20/retail.html?id='+id,name:retail25[id].name};
+  const original=originalSchoolWidgets[id];
+  if(original!==undefined)current={...current,path:findItem(original).path.replace('widgets/','../landing-v20/legacy/')};
+  modal.toggleAttribute('data-retail',!!retail);
+  $("#quizMode").hidden=+id!==3||!!retail;
   $("#quizMode").selectedIndex=candles?1:0;
   if(candles)current={...current,name:"Квиз про свечи",path:"widgets/quees.html"};
   if(current.path.startsWith('widgets/'))current={...current,path:'../landing-v20/legacy/'+current.path.slice(8)};
   if(library&&[0,2,10].includes(+id))current.path=current.path.replace("legacy/","showcase/");
   modal.dataset.library=library;
   $("#choose").textContent=library?"Хочу такой виджет ↗":"Обсудить виджет ↗";
-  modal.dataset.widget=current.id;
+  modal.toggleAttribute('data-workshop',original===undefined&&!!collection21[current.id]||!!cleaning||!!store||!!retail);
+  modal.dataset.widget=original??current.id;
   $("#modalName").textContent = current.name;
   $("#demo").innerHTML =
     '<iframe title="' +
     current.name +
     '" src="../demo/' +
     current.path +
-    ([0, 6].includes(current.id) ? "?preview=1" : "") +
+    ([0, 6].includes(original??current.id) ? "?preview=1" : "") +
     '"></iframe>';
   if (!modal.open) modal.showModal();
 }
@@ -203,7 +205,7 @@ $("#quizMode").onchange=()=>openDemo(3,$("#quizMode").selectedIndex===1,true);
 $("#again").onclick = () => openDemo(current.id,$("#quizMode").selectedIndex===1,modal.dataset.library==="true");
 $("#close").onclick = () => modal.close();
 $("#choose").onclick = () => {
-  choose(current.name);
+  choose((fitnessIds.includes(+current.id)?'Фитнес · ':estateIds.includes(+current.id)?'Недвижимость · ':dealerIds.includes(+current.id)?'Автодилеры · ':salonIds.includes(+current.id)?'Салоны · ':schoolIds.includes(+current.id)?'Онлайн-школы · ':'')+current.name);
   modal.close();
 };
 modal.onclose = () => $("#demo").replaceChildren();
@@ -365,7 +367,7 @@ function tick18(){
 tick18();
 setInterval(tick18,1000);
 // Preview uses the same base tariff and window option as the calculator.
-const gallery19=$('#library .grid');
+const gallery19=$('#library');
 let frame19;
 gallery19.addEventListener('pointerover',e=>{
  const card=e.target.closest('.a18-2');

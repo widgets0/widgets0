@@ -1,0 +1,18 @@
+.ratingCover23:before,.work12:before{content:'';position:absolute;inset:0;background:linear-gradient(145deg,#16120c76,transparent 58%,#120c0526);pointer-events:none}
+.rateBrand23{position:absolute;left:7%;top:9%;color:white;font-size:6cqw;font-weight:650;letter-spacing:.13em}
+.badge23{display:flex;align-items:center;gap:.7em;text-align:left;background:white;width:max-content;color:#19191c;font-size:14px;letter-spacing:-.03em;padding:.85em 1.15em;border-radius:1.35em;box-shadow:0 6px 26px #201c1830;border:0;line-height:1.3;font-weight:650}
+.badge23 svg,.mini21 .badge23 svg{width:1.85em;height:2.3em}
+.badge23 strong{display:block;color:#57575e;font-size:.88em;font-weight:500;margin-top:.18em}
+.badge23 i,.reviewDock #reviews i{font-style:normal;color:#f5ae12}
+.ratingCover23 .badge23{position:absolute;right:6%;bottom:8%;font-size:4cqw;transition:transform .25s}
+button:hover .ratingCover23 .badge23,.work12 .badge23:hover{transform:translateY(-3px);background:white}
+.reviewDock{position:relative;display:flex;flex-direction:column-reverse;align-items:end;gap:12px;width:min(345px,100%);pointer-events:none}
+.reviewDock>*{pointer-events:auto}
+.reviewDock #reviews{width:100%;padding:20px;gap:12px;background:white;border-radius:24px;box-shadow:0 8px 36px #16120d30}
+.reviewDock #reviews[hidden]{display:none}
+.reviewHead,.reviewNav{display:flex;justify-content:space-between;align-items:center}
+.reviewDock #reviews button{width:36px;height:36px;border-radius:50%;padding:0;font-size:21px;background:#f3f3f5;border:0}
+.reviewDock #reviews button:hover{background:#e5e5ea}
+.reviewDock #reviews .summary{min-height:8.5em;font-size:15px;line-height:1.45}
+.reviewDock #reviews p,.reviewNav{font-size:14px;color:#666670}
+@media(max-height:510px),(max-width:360px){.reviewDock #reviews{gap:7px;padding:13px}.reviewDock #reviews .summary{font-size:14px;padding:12px}.reviewDock{gap:7px}.work12{padding:10px}}

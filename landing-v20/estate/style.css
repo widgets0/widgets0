@@ -1,0 +1,58 @@
+.estateCard .pane21 b{font-size:5.2cqw}
+.estateCard .floorCard,.estateCard .bookRE,.estateCard .swipeRE,.estateCard .bellRE{position:absolute;background:#fffaf2;border-radius:4cqw;padding:4cqw;box-shadow:0 2cqw 10cqw #291d1330;left:50%;transform:translateX(-50%);white-space:nowrap;bottom:9%}
+.estateCard .floorCard{width:53%;text-align:center}
+.estateCard .floorCard b{font-size:4.5cqw}
+.estateCard .plan{width:96%;height:28cqw}
+.estateCard .bookRE{width:49%;bottom:12%;height:74%;transform:translateX(-50%) rotate(-7deg);border-radius:1cqw;font:italic 11cqw Georgia;color:#fff4dc;background:linear-gradient(#35281377,#21140399),url(detail.png) center/cover;box-shadow:1cqw 1cqw #e3d6c5,2cqw 3cqw 7cqw #1117}
+.estateCard .bookRE small{position:absolute;bottom:7%;left:7%;font:3cqw Inter;letter-spacing:-.03em}
+.estateCard .swipeRE,.estateCard .bellRE{border-radius:12cqw;display:flex;align-items:center;gap:2cqw;font-weight:600}
+.estateCard .swipeRE{font-size:6cqw;color:#88402e;padding:2cqw 6cqw}
+.estateCard .offer28{text-shadow:0 1px 14px #231309}
+.estateCard:has(.offer28):before{content:'';position:absolute;inset:0;background:linear-gradient(130deg,#171002aa,transparent)}
+.estate [hidden]{display:none!important}
+.estate main:not(.smart,.spa30){background:#fffcf8;color:#29241e}
+.estate .primary{background:#332c25}
+.estate .primary:hover{background:#52473c}
+.estate .summary,.estate .row,.estate .result{background:#f1ece5}
+.estate .summary b,.estate .summary small{display:block}
+.estate .summary b{font-size:21px;letter-spacing:-.04em}
+.estate input[type=range]{accent-color:#674d3b}
+.estate .estateBrand{background:none;box-shadow:none;backdrop-filter:none;color:white;text-shadow:0 1px 12px #1119;font:italic 48px Georgia}
+.estate .estateBrand small{display:block;font:14px Inter;color:white}
+.estate aside:has(.estateBrand){background:linear-gradient(transparent 50%,#17100899)}
+.estate .result{display:flex;align-items:center;padding:12px;gap:15px;margin-bottom:12px;border-radius:14px;font-size:14px}
+.estate .plan{width:82px;height:auto}
+.estate .work66:not(.compact) aside img{pointer-events:auto;touch-action:pan-y;cursor:grab;z-index:0}
+.estate .uploadRE{position:relative;text-align:center;padding:15px;border:1px dashed #af9981;border-radius:15px}
+.estate .uploadRE input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+#photosRE{display:flex;gap:6px}
+#photosRE:empty{display:none}
+#photosRE button{position:relative;width:18%;height:48px;overflow:hidden;padding:0;color:white;text-shadow:0 1px 4px black;font-size:22px;isolation:isolate}
+#photosRE img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+#notice p{margin-bottom:12px}
+.estate section:not(#reviews,#actions){gap:13px}
+.estate #results .primary,.estate .work66 .primary{padding:12px 6px}
+.estate .work66 .pair button{font-size:14px}
+@media(max-width:675px){
+.estate main:not(.smart,.spa30) aside{height:clamp(110px,22dvh,185px)}
+.estate .estateBrand{font-size:30px}
+.estate section:not(#reviews,#actions),.estate form{gap:10px}
+.estate main:not(.smart,.spa30) section{padding:16px}
+.estate .result{font-size:13px;gap:10px;padding:8px}
+.estate .plan{width:62px}
+.estate .work66:not(.compact) aside{height:33dvh}
+}
+@media(max-height:610px){
+.estate section:not(#reviews,#actions),.estate form{gap:7px}
+.estate main:not(.smart,.spa30) section{padding:12px}
+.estate .summary{padding:9px 13px;font-size:14px}
+.estate .primary{padding:12px}
+.estate h1{font-size:25px}
+}
+@media(max-width:675px) and (max-height:610px){
+.estate main:not(.smart,.spa30,.work66) aside{height:82px}
+.estate main.work66.compact aside{height:75px}
+.estate input[type=range]{margin:2px 0}
+.estate .estateBrand{padding:4px}
+.estate .pair select{padding-inline:6px}
+}

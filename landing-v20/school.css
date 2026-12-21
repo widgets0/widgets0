@@ -1,0 +1,61 @@
+.edu31 .pane21 b{font-size:5.7cqw}
+.blackTitle,.webTitle{position:absolute;top:8%;left:7%;font-size:4cqw;font-weight:550;color:white}
+.blackTitle b{font-size:12cqw;letter-spacing:-.07em;color:#d9ff68}
+.webTitle b{margin-top:3cqw;line-height:1.04}
+.e59:before{content:'';position:absolute;inset:0;background:linear-gradient(105deg,#0e0e0eca,transparent)}
+#library .e83 .back21{object-position:center bottom}
+.e83 .promoClock28{font-weight:550;font-size:5.2cqw;bottom:6%;color:#d9ff68;background:#222d;backdrop-filter:blur(10px)}
+.e55:before,.work55 aside:before{content:'';position:absolute;inset:0;background:#bdb9ecde;backdrop-filter:blur(4px)}
+.book31{display:flex;flex-direction:column;background:#2c21b4;color:white;letter-spacing:-.02em;position:relative;width:42%;aspect-ratio:.77;margin:auto;transform:perspective(620px) rotateY(-16deg) rotateZ(-8deg);box-shadow:inset 4px 0 #ffffff35,4px 3px #f4efdc,6px 5px #17164b,12px 20px 34px #211d5070;padding:7% 6%;overflow:hidden;container-type:inline-size}
+.book31 strong{font-size:14cqw;line-height:1.03;letter-spacing:-.05em;z-index:1}
+.book31 span{font-size:7cqw;margin-bottom:12%}
+.book31 i{position:absolute;font-style:normal;color:#e3fc63;bottom:-48cqw;right:-25cqw;font-size:125cqw}
+.e55 .book31{top:5%;padding:5%}
+.work55 aside{align-items:center}
+.work55 .book31{width:72%}
+.school .black31 .ritual{background:#121215;color:white}
+.school .black31 .scene:after{background:linear-gradient(90deg,#020205aa,transparent)}
+.school .black31 .headline h1{color:#dcff67}
+.school .black31 :is(p,section>small){color:#c6c6d0}
+.school .black31 input{color:white;background:#242428;border-color:#39393c}
+.school .black31 input::placeholder{color:#c2c2c8}
+.school .black31 .primary{background:#d9fc6b;color:#171719}
+.school .black31 .wordmark{font-size:clamp(15px,2.1vw,22px);font-weight:650;letter-spacing:.06em}
+.school .black31 .scene img{object-position:90% center;object-fit:contain;background:black}
+.school .black31 .scene{background:#000}
+.school .black31 .scene img{width:75%;left:25%}
+.school .choice31{display:grid;gap:10px}
+.school progress{width:100%;accent-color:#3024c4}
+.school .option,.school .choice31 button{text-align:left}
+.school .choice31 button[aria-pressed=true]{background:#222;color:white}
+.school details summary{cursor:pointer}
+.school details p{font-size:13px;margin:6px 0}
+.school .work84 aside img{object-fit:contain;background:#f3efe9}
+.school .webClock{background:#f3f3f6;padding:14px;border-radius:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.school .work59 aside b{font-size:26px}
+.school .work58 section{gap:12px}
+.school .work61 .studio{filter:brightness(.85)}
+@media(max-width:675px){
+ .school .work55 .book31{width:auto;height:78%;padding:10px;position:absolute;top:10%;left:50%;transform:translateX(-50%) rotate(-7deg)}
+ .school .work59 aside b{font-size:17px}
+ .school .work59 aside img{object-position:center 25%}
+ .school .choice31 .option{display:block}
+ .school .black31 .scene img{width:100%;left:0;object-fit:cover}
+ .school .black31 .scene:after{background:linear-gradient(transparent 25%,#060609aa)}
+ .school .work58 .row button{font-size:12px}
+}
+.school .work59 aside .speaker31{display:flex;align-items:center;gap:12px}
+.speaker31 img{width:53px;height:53px;border-radius:50%;object-fit:cover;object-position:center 25%}
+.school .work84 aside img{background:#053362}
+@media(max-width:675px){
+ .school .work59 aside .speaker31{padding:6px 12px;gap:9px}
+ .speaker31 img{width:34px;height:34px}
+}
+#library .e62{background:#082e24}
+#library .mini21.e62 img.back21{width:49%;object-fit:cover;left:0}
+.e62 .festiveTitle,.e62 .festiveTag{position:absolute;left:53%;width:44%;font-size:3.3cqw;font-weight:550;letter-spacing:-.03em;color:#fffaed;line-height:1.16;text-align:left}
+.e62 .festiveTitle{top:18%}
+.e62 .festiveTitle b{display:block;color:#efd398;font-size:12cqw;letter-spacing:-.08em;margin:2cqw 0}
+.e62 .festiveTag{bottom:13%;width:auto;background:#efd398;color:#173529;border-radius:2cqw;padding:2cqw 3cqw}
+dialog[open][data-library=true][data-widget="62"]{height:min(710px,96dvh)}
+@media(max-width:760px){body dialog[open][data-library=true][data-workshop][data-widget="62"]{height:min(100dvh,780px);width:min(100vw,450px)}}

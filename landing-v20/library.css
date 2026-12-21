@@ -78,14 +78,14 @@
 .a18-9 img+img{width:18%;margin-top:-17cqw}
 .a18-9 b{margin-top:-17cqw}
 .a18-9 i{position:absolute;width:100%;height:1cqw;background:#242525;bottom:24%}
-#library .a18-19{background:linear-gradient(135deg,#d5efff,#c3d5ff);flex-direction:column;gap:4cqw}
+#library .a18-52{background:linear-gradient(135deg,#d5efff,#c3d5ff);flex-direction:column;gap:4cqw}
 .msg18{display:flex;flex-direction:column;align-items:center;gap:3cqw;background:#fff;border-radius:4cqw;padding:5cqw 5cqw 4cqw;width:74%;box-shadow:0 3cqw 9cqw #28233524;color:#20202b;transition:transform .35s}
 .msg18 small{font-size:3.1cqw;color:#6d6f7c}
 .msg18 b{font-size:4.6cqw;line-height:1.15}
 .msgBtns{display:flex;gap:2.4cqw}
 .msgBtns i{width:11cqw;height:11cqw;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font:700 3.4cqw Inter,Arial,sans-serif;font-style:normal;box-shadow:0 1.2cqw 3cqw #0002}
 .msg18 em{background:#24232c;padding-inline:4cqw}
-#library .a18-20{background:linear-gradient(135deg,#17233b,#2d4165);color:#fff}
+#library .a18-53{background:linear-gradient(135deg,#17233b,#2d4165);color:#fff}
 .video18{position:relative;width:82%;aspect-ratio:16/10;border-radius:3.4cqw;overflow:hidden;box-shadow:0 3cqw 9cqw #0a1124a6;text-align:left;isolation:isolate}
 .video18 img{width:100%;height:100%;object-fit:cover;display:block}
 .video18:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,#0a1224d9)}
@@ -112,8 +112,8 @@ dialog #demo{margin:0;position:relative;overflow:hidden;border-radius:10px;backg
 #demo iframe{position:absolute;left:50%;top:50%;height:100%;width:100%;transform:translate(-50%,-50%) scale(var(--fit,1));border-radius:0}
 #quizMode{padding:7px 12px;border-radius:8px;background:#333;color:white;max-width:37%;font-size:14px}
 #quizMode[hidden]{display:none}
-dialog:is([data-widget="1"],[data-widget="6"],[data-widget="7"],[data-widget="9"],[data-widget="12"],[data-widget="18"],[data-widget="19"]){width:min(96vw,550px)}
-dialog:is([data-widget="14"],[data-widget="15"],[data-widget="16"],[data-widget="17"],[data-widget="20"]){width:min(96vw,660px)}
+dialog:is([data-widget="1"],[data-widget="6"],[data-widget="7"],[data-widget="9"],[data-widget="12"],[data-widget="18"],[data-widget="52"]){width:min(96vw,550px)}
+dialog:is([data-widget="14"],[data-widget="15"],[data-widget="16"],[data-widget="17"],[data-widget="53"]){width:min(96vw,660px)}
 @media(max-width:700px),(max-height:550px){
  body dialog[open][data-widget]{width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0;gap:5px;padding:6px 8px}
  dialog .bar h2{font-size:16px}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+<defs>
+<linearGradient id="glass"><stop stop-color="#18110d"/><stop offset=".07" stop-color="#68422a"/><stop offset=".16" stop-color="#ab8158"/><stop offset=".22" stop-color="#775237"/><stop offset=".59" stop-color="#432616"/><stop offset=".9" stop-color="#20130e"/><stop offset=".96" stop-color="#483729"/><stop offset="1" stop-color="#190e09"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffe29a"/><stop offset="1" stop-color="#f89238" stop-opacity="0"/></radialGradient>
+<linearGradient id="label"><stop stop-color="#bca784"/><stop offset=".4" stop-color="#fff5df"/><stop offset="1" stop-color="#bba78c"/></linearGradient>
+<filter id="blur"><feGaussianBlur stdDeviation="13"/></filter>
+</defs>
+<rect width="600" height="600" fill="#352925"/>
+<path d="M0 400L600 360V600H0Z" fill="#ffffff15"/>
+<ellipse cx="395" cy="485" rx="230" ry="33" fill="#120b06" opacity=".6" filter="url(#blur)"/>
+<g transform="translate(0 0)">
+<path d="M155 225v219q0 62 145 62t145-62V225Z" fill="url(#glass)"/>
+<ellipse cx="300" cy="225" rx="145" ry="37" fill="#422516" stroke="#cfac79" stroke-width="4"/>
+<ellipse cx="300" cy="234" rx="133" ry="27" fill="#ffdfa0"/>
+<circle cx="300" cy="189" r="152" fill="url(#glow)"/>
+<path d="M300 232l-2-29" stroke="#382012" stroke-width="6"/>
+<path d="M299 209Q270 193 307 112Q306 150 316 179Q320 203 299 209" fill="#fff6ca"/>
+<path d="M183 294q117 40 234 0v144q-117 40-234 0Z" fill="url(#label)"/>
+<g text-anchor="middle" fill="#33241c"><text x="300" y="376" font-size="46" letter-spacing="3" font-family="Georgia,serif">LUME</text><text x="300" y="414" font-size="15" font-family="Arial" letter-spacing="2">CEDAR</text></g></g></svg>

@@ -1,0 +1,120 @@
+.dealer aside{background:#12161a;position:relative}
+.dealer aside:before{content:'';position:absolute;inset:-32px;background:var(--scene) center /cover;filter:blur(20px);opacity:.73;z-index:-2}
+.dealer aside img{object-fit:contain;mask-image:linear-gradient(transparent 0%,black 28%,black 72%,transparent);z-index:0}
+.dealer aside>div{z-index:1}
+.dealer :is(.work34,.work39) aside img{bottom:auto;top:0;height:82%}
+.dealer section>p{font-size:15px}
+.dealer .summary{font-size:14px;line-height:1.45}
+.dealer .smart .studio{object-position:center 55%;filter:brightness(.85)}
+.dealer .flyout .menu{padding:13px}
+.dealer .work40:not(.compact) aside img{touch-action:pan-y;cursor:grab}
+.dealer .pair button{font-size:14px;padding:13px 5px}
+.dealer button:disabled{opacity:.5;cursor:default}
+.work34 .totals{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 15px;font-weight:600}
+.work34 .totals span{font-weight:500;color:#55555c}
+.consent28{justify-content:flex-start;font-size:13px;color:#55555c;line-height:1.35}
+.consent28 input{flex:0 0 auto}
+
+.quizIntro28{margin:0;padding-left:18px;display:grid;gap:8px;color:#55555c;font-size:15px;line-height:1.45}
+.work34:not(.compact) section{gap:12px}
+.work35 .zoom{padding:0}
+.work35 .upload{min-height:84px}
+#calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:8px}
+#calendar button{display:grid;gap:3px;font-size:12px;padding:9px 0;background:#f4f4f6;border:0;border-radius:12px}
+#calendar b{font-size:16px}
+#calendar [aria-pressed=true],.option[aria-pressed=true]{background:#17171a;color:white}
+.dealer .photoQuiz{display:block}
+.photoQuiz aside{display:none}
+.photoQuiz section{max-width:860px;margin:auto}
+.pictures{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.answers28{display:grid;gap:12px}
+.option{background:#f4f4f6;border:0;padding:0;overflow:hidden;text-align:left}
+.option:hover{background:#e8e8ed}
+.option span{display:block;padding:13px 17px}
+.option img{display:block;width:100%;height:clamp(115px,25dvh,225px);object-fit:cover}
+.dealer progress{width:100%;height:6px;accent-color:#141619}
+@media(min-width:676px){
+ .dealer main:not(.smart){grid-template-columns:46% 54%}
+ .dealer main:not(.smart) section{padding:clamp(18px,3vw,34px)}
+ .dealer .work40:not(.compact) aside img{object-fit:cover;height:62%;top:19%;mask-image:none}
+}
+.work34 #pay28{display:none}
+@media(max-width:675px){
+ .dealer main:not(.smart):not(.photoQuiz){display:flex;flex-direction:column}
+ .dealer main:not(.smart) section{width:100%;padding:16px;gap:11px}
+ .dealer main:not(.smart) aside{flex:1;min-height:118px}
+ .dealer main:not(.smart) aside img{mask-image:none;height:100%;object-fit:cover;object-position:center 59%}
+ .dealer .work40:not(.compact) aside img{object-fit:contain}
+ .dealer main:not(.smart) aside>div{padding:8px 11px;font-size:11px}
+ .dealer aside b{font-size:18px}
+ .dealer .flyout{gap:7px}
+ .dealer .flyout .menu{padding:10px}
+ .dealer .pictures{gap:9px}
+ .dealer .option span{padding:12px 9px;font-size:14px}
+ .dealer .option img{height:clamp(105px,26dvh,198px)}
+ .dealer .smart{padding:10px}
+ .dealer .flyout section{padding:14px;gap:8px}
+ .dealer .flyout h1{font-size:22px}
+ .dealer .row button{font-size:12px}
+ .dealer .work35 form{gap:8px}
+ .dealer .work35.attached aside{display:none}
+}
+@media(max-height:600px){
+ .dealer main:not(.smart) section{gap:8px;padding:12px}
+ .dealer .flyout .menu{padding:8px}
+ .dealer .work34 #pay28{display:none}
+ .dealer h1{font-size:25px}
+ .dealer .row button{padding:7px 3px}
+ .dealer main:not(.smart) aside{min-height:85px}
+ .dealer section>p{font-size:13px}
+}
+.answers28 .option{display:flex;align-items:center;padding-left:16px}
+.dealer aside{container-type:inline-size}
+@media(min-width:676px){
+ .dealer aside:before{filter:blur(19px);opacity:.84;background-size:100% 100%}
+ .dealer main:not(.smart) aside img,.dealer .work40:not(.compact) aside img{top:50%;height:90cqw;max-height:100%;object-fit:cover;translate:0 -50%;mask-image:linear-gradient(transparent,black 21%,black 79%,transparent)}
+ .dealer main:is(.work34,.work39) aside img{top:43%}
+ .dealer main.work34 aside img{object-fit:contain;mask-image:linear-gradient(transparent,black 10%,black 90%,transparent)}
+ .dealer .work34 #pay28{display:none}
+}
+@media(max-width:675px){
+ .dealer main.work39 aside img,.dealer main.work40:not(.compact) aside img{object-fit:contain;mask-image:linear-gradient(transparent,black 15%,black 85%,transparent)}
+ .dealer main.work34 aside img{object-fit:contain;object-position:center center;mask-image:none}
+}
+.work39 .countdown28{display:grid;justify-items:center;gap:6px;padding:16px 16px;border-radius:16px;background:#f3f4f6;color:#53545a;font-size:13px;text-align:center}
+.countdown28 strong{font-variant-numeric:tabular-nums;letter-spacing:.04em;font-size:clamp(28px,4vw,40px);line-height:1;color:#19191c;white-space:nowrap}
+.work39 form[hidden]{display:none}
+@media(max-width:675px){
+ .work39 .countdown28{padding:12px 12px}
+ .work39 form{gap:10px}
+ .dealer main.work39:not(.compact) aside img{object-fit:cover;object-position:center 65%;mask-image:none}
+}
+
+/* 54 New Year timer form */
+.work54 aside{position:relative;overflow:hidden}
+.work54 .countdown28{background:#fff8f6;border:1px solid #f2d8d5}
+.work54 .countdown28 strong{color:#c0392b}
+.garland54{display:flex;gap:8px;justify-content:center;padding:6px 0 2px;margin:-4px 0 10px}
+.garland54 i{width:10px;height:14px;border-radius:50% 50% 45% 45%;display:block;position:relative;animation:garlandGlow 1.6s ease-in-out infinite alternate;box-shadow:0 0 8px currentColor}
+.garland54 i:nth-child(4n+1){background:#ff5a5a;color:#ff5a5a}
+.garland54 i:nth-child(4n+2){background:#ffd166;color:#ffd166;animation-delay:.2s}
+.garland54 i:nth-child(4n+3){background:#7bd88f;color:#7bd88f;animation-delay:.4s}
+.garland54 i:nth-child(4n+4){background:#7ec8ff;color:#7ec8ff;animation-delay:.6s}
+.garland54 i::before{content:"";position:absolute;top:-4px;left:2px;right:2px;height:4px;background:#6b6b6b;border-radius:2px}
+@keyframes garlandGlow{from{opacity:.45;filter:saturate(.7);transform:translateY(0)}to{opacity:1;filter:saturate(1.2);transform:translateY(1px)}}
+.snow54{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.snow54 span{position:absolute;top:-10%;width:8px;height:8px;background:#fff;border-radius:50%;opacity:.85;filter:blur(.3px);animation:snowFall 8s linear infinite}
+.snow54 span:nth-child(3n){width:5px;height:5px;opacity:.65;animation-duration:10s}
+.snow54 span:nth-child(4n){width:10px;height:10px;opacity:.55;animation-duration:12s;filter:blur(1px)}
+.snow54 span:nth-child(1){left:6%;animation-delay:0s}.snow54 span:nth-child(2){left:14%;animation-delay:1.2s}.snow54 span:nth-child(3){left:24%;animation-delay:2.4s}
+.snow54 span:nth-child(4){left:34%;animation-delay:.6s}.snow54 span:nth-child(5){left:44%;animation-delay:3.2s}.snow54 span:nth-child(6){left:54%;animation-delay:1.8s}
+.snow54 span:nth-child(7){left:64%;animation-delay:4s}.snow54 span:nth-child(8){left:72%;animation-delay:.2s}.snow54 span:nth-child(9){left:80%;animation-delay:2.8s}
+.snow54 span:nth-child(10){left:88%;animation-delay:1s}.snow54 span:nth-child(11){left:92%;animation-delay:3.6s}.snow54 span:nth-child(12){left:50%;animation-delay:5s}
+@keyframes snowFall{0%{transform:translate3d(0,-10px,0)}100%{transform:translate3d(18px,520px,0);opacity:.15}}
+@media (prefers-reduced-motion:reduce){.snow54 span,.garland54 i{animation:none}}
+.nyBadge54{gap:2cqw}
+.nyLights54{display:flex;gap:1.4cqw;margin-bottom:1cqw}
+.nyLights54 i{width:2.2cqw;height:2.8cqw;border-radius:50% 50% 45% 45%;display:block}
+.nyLights54 i:nth-child(1){background:#ff5a5a}.nyLights54 i:nth-child(2){background:#ffd166}.nyLights54 i:nth-child(3){background:#7bd88f}.nyLights54 i:nth-child(4){background:#7ec8ff}.nyLights54 i:nth-child(5){background:#ff5a5a}
+.car54 .back21{object-position:center 45%}
+.car54::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,#ffffff55 0 2px,transparent 3px),radial-gradient(circle at 55% 25%,#ffffff44 0 1.5px,transparent 2.5px),radial-gradient(circle at 75% 12%,#ffffff55 0 2px,transparent 3px),radial-gradient(circle at 35% 35%,#ffffff33 0 1.5px,transparent 2.5px),radial-gradient(circle at 85% 30%,#ffffff44 0 1.5px,transparent 2.5px);pointer-events:none}

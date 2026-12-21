@@ -1,0 +1,66 @@
+.salon29 .pane21{width:max-content;max-width:90%;font-size:4cqw;padding:4cqw 5cqw}
+.salon29 .pane21 b{font-size:6cqw}
+.salon29 s,.work43 s{font-size:.65em;color:#767678;font-weight:450}
+.s43 .pane21{left:auto;right:6%}
+.s44:before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,#17100b90,transparent 90%)}
+.offer29{position:absolute;left:8%;top:12%;color:white;font-weight:550;font-size:4.7cqw}
+.offer29 b{font-size:15cqw;letter-spacing:-.08em}
+.s47 .pane21{left:5%;bottom:6%;font-size:3.5cqw}
+#library .s47 .back21{object-position:center 25%}
+.s48:before{content:'';position:absolute;inset:0;background:#f9ded484;backdrop-filter:blur(3px)}
+.dial29{position:relative;display:block;width:100%;height:100%;border-radius:50%;background:repeating-conic-gradient(from -30deg,#f8eadd 0deg 60deg,#c99483 60deg 120deg);box-shadow:0 10px 24px #421d1429,inset 0 0 0 3px #fff8f1,inset 0 0 0 5px #986d58;color:#4f2b20}
+.dial29 i{position:absolute;inset:0;text-align:center;padding-top:16%;font-size:1em;font-weight:600;font-style:normal;transform:rotate(var(--angle))}
+.dial29 b{position:absolute;inset:40%;display:grid;place-items:center;background:#58332a;border-radius:50%;color:#fff3e7;font-size:1.75em}
+.s48 .dial29{position:absolute;left:23%;top:4%;width:54%;height:auto;aspect-ratio:1;font-size:2.9cqw}
+.s48 .glass21{bottom:4%}
+.wheel29{width:min(310px,46vh,100%);aspect-ratio:1;position:relative;justify-self:center;font-size:clamp(11px,1.8vw,16px)}
+.wheel29:after{content:'';position:absolute;top:-4px;left:calc(50% - 12px);border:12px solid transparent;border-top:23px solid #50291f}
+.salon .smart .menu{padding:13px}
+.salon .smart .brand{text-shadow:0 1px 5px #18121bb0}
+.salon .work44 .countdown28{display:flex;align-items:center;justify-content:space-between;font-size:14px;border-radius:15px;background:#f6eeea;padding:14px}
+.salon form[hidden]{display:none}
+.salon .work43 aside>div{width:max-content}
+.salon .work46 .upload{position:relative;font-size:13px;overflow:hidden;padding:10px}
+.work46 .upload img{width:100%;height:70px;object-fit:cover;border-radius:7px}
+.salon .work46 textarea{resize:none}
+.salon .quiz29{display:flex;align-items:center;justify-content:center}
+.quiz29 aside{display:none}
+.quiz29 section{width:100%}
+.options29{display:flex;gap:14px}
+.options29 .option{flex:1}
+.options29 .option img{height:clamp(180px,41dvh,315px)}
+.nails29{display:flex;gap:6px}
+.nails29 img{width:18%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.work49 aside img{touch-action:pan-y;cursor:grab;z-index:0}
+.work49 button:disabled{opacity:.55}
+.work49 .pair button{font-size:14px;padding:12px 4px}
+.salon .work42 section{gap:12px}
+#total29{display:none}
+@media(max-width:675px){
+ .salon main:not(.smart):not(.quiz29){display:flex;flex-direction:column}
+ .salon main:not(.smart) section{padding:16px;gap:12px;width:100%}
+ .salon main:not(.smart) aside{flex:1;min-height:110px}
+ .salon .work49 aside img{object-fit:contain;background:#f2efed}
+ .salon .work46 .pair{gap:5px}
+ .salon .work46 .upload{padding:6px;font-size:12px}
+ .salon .work46 .upload img{height:55px}
+ .salon .work46 .row button{font-size:11px}
+ .salon .work44 .countdown28{padding:10px}
+ .salon .smart .menu{padding:10px}
+ .salon .options29{flex-direction:column;gap:10px}
+ .salon .option{display:grid;grid-template-columns:35% auto;align-items:center}
+ .salon .option img{height:clamp(80px,16dvh,128px)}
+ .salon .option span{padding:10px}
+ .salon .wheel29{width:min(240px,36vh);font-size:12px}
+ .salon .flyout section{padding:13px;gap:8px}
+ .s48 .dial29 b{font-size:1.8em}
+}
+@media(max-height:600px){
+ .salon main:not(.smart) section{padding:11px;gap:8px}
+ .salon main:not(.smart) aside{min-height:72px}
+ .salon h1{font-size:25px}
+ .salon .flyout .menu{padding:8px}
+ .salon .work42 .row button{padding:7px}
+ .salon .work42 #calendar button{padding:5px 0}
+ .salon .work46 textarea{height:48px}
+}
